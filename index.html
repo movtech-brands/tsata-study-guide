@@ -5,78 +5,54 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#173B70">
-  <meta name="description" content="TSATA – The Study Guide. Your personal space for smarter learning, academic resources and study support.">
-  <title>TSATA – The Study Guide</title>
+  <meta name="description" content="Sign in to TSATA – The Study Guide.">
+  <title>Sign In | TSATA – The Study Guide</title>
 
   <style>
     :root {
-      --primary: #173B70;
-      --primary-light: #28568F;
-      --soft-blue: #DCEAF7;
-      --background: #FFFFFF;
-      --surface: #F5F8FC;
-      --text: #202B3C;
-      --muted: #69778B;
-      --border: #E3EAF2;
+      --blue: #173B70;
+      --blue2: #28568F;
+      --soft: #DCEAF7;
+      --bg: #F3F7FC;
       --card: #FFFFFF;
-      --shadow: 0 12px 35px rgba(23,59,112,.08);
+      --text: #202B3C;
+      --muted: #718096;
+      --border: #DFE7F0;
+      --field: #FFFFFF;
     }
 
     [data-theme="dark"] {
-      --primary: #8BB9F0;
-      --primary-light: #A8CCF4;
-      --soft-blue: #263D59;
-      --background: #101A29;
-      --surface: #172438;
+      --blue: #8BB9F0;
+      --blue2: #A8CCF4;
+      --soft: #263D59;
+      --bg: #101A29;
+      --card: #1A2A40;
       --text: #EDF3FA;
       --muted: #A5B4C7;
-      --border: #2B3B51;
-      --card: #1A2A40;
-      --shadow: 0 12px 35px rgba(0,0,0,.2);
+      --border: #34465D;
+      --field: #142238;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
+      min-height: 100vh;
       font-family: Arial, Helvetica, sans-serif;
-      background: var(--background);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      transition: background .25s, color .25s;
+      display: flex;
+      flex-direction: column;
+      transition: .25s;
     }
-
-    button, a { font: inherit; }
-    a { text-decoration: none; color: inherit; }
-
-    .container {
-      width: min(1160px, 91%);
-      margin: auto;
-    }
-
-    /* Navigation */
 
     header {
       height: 76px;
       display: flex;
       align-items: center;
-      border-bottom: 1px solid var(--border);
-      background: var(--background);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .nav {
-      display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 20px;
+      padding: 0 6%;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
     }
 
     .brand {
@@ -85,401 +61,218 @@
       gap: 11px;
     }
 
-    .brand-icon {
+    .logo {
       width: 43px;
       height: 43px;
-      background: var(--primary);
+      background: var(--blue);
       color: white;
       border-radius: 12px;
       display: grid;
       place-items: center;
-      font-size: 21px;
       font-weight: 800;
+      font-size: 23px;
     }
 
     .brand-name {
+      color: var(--blue);
       font-size: 23px;
       font-weight: 800;
       letter-spacing: -.8px;
-      color: var(--primary);
     }
 
-    .brand-subtitle {
-      font-size: 10px;
+    .brand-sub {
       color: var(--muted);
+      font-size: 10px;
       letter-spacing: 1.2px;
       text-transform: uppercase;
-      margin-top: -4px;
+      margin-top: -3px;
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .nav-links a:hover { color: var(--primary); }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .theme-btn, .menu-btn {
-      width: 41px;
-      height: 41px;
+    .theme-btn {
+      background: var(--bg);
       border: 1px solid var(--border);
-      background: var(--surface);
       color: var(--text);
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .menu-btn {
-      display: none;
-      font-size: 21px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: none;
+      padding: 9px 12px;
       border-radius: 9px;
-      padding: 12px 21px;
-      font-weight: 700;
-      font-size: 14px;
       cursor: pointer;
-      transition: .2s;
+      font-size: 13px;
     }
 
-    .btn:hover { transform: translateY(-2px); }
-
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-    }
-
-    [data-theme="dark"] .btn-primary {
-      color: #101A29;
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: var(--background);
-    }
-
-    /* Hero */
-
-    .hero {
-      padding: 82px 0 75px;
-      background:
-        radial-gradient(circle at 85% 20%, var(--soft-blue), transparent 36%),
-        var(--background);
-      overflow: hidden;
-    }
-
-    .hero-grid {
+    main {
+      flex: 1;
       display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      align-items: center;
-      gap: 55px;
+      place-items: center;
+      padding: 40px 18px;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--soft-blue);
-      color: var(--primary);
-      border-radius: 30px;
-      padding: 7px 13px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 22px;
+    .login-wrapper {
+      width: 100%;
+      max-width: 440px;
     }
 
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      background: #2D9B73;
-      border-radius: 50%;
-    }
-
-    .hero h1 {
-      font-size: clamp(39px, 5vw, 62px);
-      line-height: 1.1;
-      letter-spacing: -2px;
-      margin-bottom: 22px;
-    }
-
-    .hero h1 span { color: var(--primary); }
-
-    .hero-description {
-      font-size: 16px;
-      color: var(--muted);
-      max-width: 510px;
-      margin-bottom: 30px;
-      line-height: 1.8;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 13px;
-    }
-
-    .hero-note {
-      margin-top: 23px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    /* Learning preview */
-
-    .preview {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 25px;
-      box-shadow: var(--shadow);
-      position: relative;
-    }
-
-    .preview-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .welcome {
+      text-align: center;
       margin-bottom: 25px;
     }
 
-    .preview-title { font-weight: 800; font-size: 16px; }
-
-    .preview-status {
-      background: #E4F5EC;
-      color: #247B4C;
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 10px;
-      font-weight: 700;
-    }
-
-    .welcome-box {
-      padding: 20px;
-      border-radius: 14px;
-      background: var(--primary);
-      color: white;
-      margin-bottom: 20px;
-    }
-
-    .welcome-box small { opacity: .8; }
-
-    .welcome-box h3 {
-      font-size: 22px;
-      margin: 6px 0;
-    }
-
-    .welcome-box p { font-size: 12px; opacity: .85; }
-
-    .preview-label {
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .preview-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .preview-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+    .welcome-icon {
+      width: 62px;
+      height: 62px;
+      background: var(--soft);
+      color: var(--blue);
+      border-radius: 18px;
       display: grid;
       place-items: center;
-      background: var(--soft-blue);
-      font-size: 19px;
+      margin: 0 auto 17px;
+      font-size: 29px;
     }
 
-    .preview-item strong {
-      display: block;
-      font-size: 12px;
+    .welcome h1 {
+      font-size: 29px;
+      letter-spacing: -.8px;
+      margin-bottom: 8px;
     }
 
-    .preview-item small {
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    /* Sections */
-
-    section.content-section { padding: 75px 0; }
-
-    .section-heading {
-      text-align: center;
-      max-width: 650px;
-      margin: 0 auto 42px;
-    }
-
-    .section-heading .overline {
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-
-    .section-heading h2 {
-      font-size: 34px;
-      letter-spacing: -1px;
-      margin: 10px 0;
-    }
-
-    .section-heading p {
-      color: var(--muted);
+    .welcome p {
       font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
     }
 
-    .features { background: var(--surface); }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .feature-card {
+    .login-card {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 25px;
-      border-radius: 15px;
+      border-radius: 17px;
+      padding: 30px;
+      box-shadow: 0 15px 45px rgba(23,59,112,.07);
+    }
+
+    .card-heading {
+      font-size: 19px;
+      font-weight: 750;
+      margin-bottom: 5px;
+    }
+
+    .card-subheading {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    .form-group { margin-bottom: 19px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .input-wrap { position: relative; }
+
+    input {
+      width: 100%;
+      height: 49px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--field);
+      color: var(--text);
+      padding: 0 14px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--soft);
+    }
+
+    input::placeholder { color: var(--muted); }
+
+    .password-input { padding-right: 65px; }
+
+    .show-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-options {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -7px;
+      margin-bottom: 22px;
+    }
+
+    .form-options a,
+    .register a {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 49px;
+      border: none;
+      border-radius: 9px;
+      background: var(--blue);
+      color: white;
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
       transition: .2s;
     }
 
-    .feature-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
+    [data-theme="dark"] .submit-btn {
+      color: #101A29;
     }
 
-    .feature-icon {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: var(--soft-blue);
-      font-size: 23px;
-      margin-bottom: 17px;
-    }
+    .submit-btn:hover { opacity: .9; }
 
-    .feature-card h3 {
-      font-size: 16px;
-      margin-bottom: 9px;
-    }
-
-    .feature-card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    /* CTA */
-
-    .cta {
-      padding: 55px 25px;
-      background: var(--primary);
-      color: white;
-      border-radius: 20px;
+    .register {
       text-align: center;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
     }
 
-    .cta h2 {
-      font-size: 31px;
-      margin-bottom: 10px;
+    .security-note {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 11px;
+      color: var(--muted);
     }
 
-    .cta p {
-      font-size: 14px;
-      opacity: .85;
-      margin-bottom: 24px;
+    .notice {
+      display: none;
+      padding: 12px;
+      background: var(--soft);
+      color: var(--text);
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 17px;
+      line-height: 1.5;
     }
-
-    .cta .btn {
-      background: white;
-      color: #173B70;
-    }
-
-    /* Footer */
 
     footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      margin-top: 75px;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      align-items: center;
+      padding: 20px;
+      text-align: center;
+      font-size: 11px;
       color: var(--muted);
-      font-size: 12px;
     }
 
-    /* Mobile */
-
-    @media (max-width: 800px) {
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        right: 0;
-        padding: 22px 5%;
-        background: var(--background);
-        border-bottom: 1px solid var(--border);
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 18px;
-      }
-
-      .nav-links.open { display: flex; }
-      .menu-btn { display: block; }
-      .nav-actions .btn { display: none; }
-
-      .hero { padding: 60px 0; }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-
-      .hero h1 { font-size: 43px; }
-
-      .feature-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 520px) {
-      .feature-grid { grid-template-columns: 1fr; }
-      .section-heading h2 { font-size: 28px; }
-      .hero h1 { font-size: 39px; }
-      .hero-buttons .btn { width: 100%; }
-      .preview { padding: 17px; }
-      .cta h2 { font-size: 25px; }
-      .footer-inner {
-        flex-direction: column;
-        text-align: center;
-      }
+    @media(max-width: 480px) {
+      header { padding: 0 5%; }
+      .login-card { padding: 24px 20px; }
+      .welcome h1 { font-size: 26px; }
     }
   </style>
 </head>
@@ -487,255 +280,161 @@
 <body>
 
 <header>
-  <div class="container nav">
-
-    <a href="#" class="brand">
-      <div class="brand-icon">T</div>
-      <div>
-        <div class="brand-name">TSATA</div>
-        <div class="brand-subtitle">The Study Guide</div>
-      </div>
-    </a>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#features">Features</a>
-      <a href="#about">About TSATA</a>
-    </nav>
-
-    <div class="nav-actions">
-      <button class="theme-btn" id="themeBtn" aria-label="Change theme">☀</button>
-      <a href="#access" class="btn btn-primary">Get Started</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <a href="index.html" class="brand" style="text-decoration:none">
+    <div class="logo">T</div>
+    <div>
+      <div class="brand-name">TSATA</div>
+      <div class="brand-sub">The Study Guide</div>
     </div>
+  </a>
 
-  </div>
+  <button class="theme-btn" id="themeBtn" type="button">
+    ◐ Theme
+  </button>
 </header>
 
 <main>
+  <div class="login-wrapper">
 
-  <section class="hero" id="home">
-    <div class="container hero-grid">
+    <div class="welcome">
+      <div class="welcome-icon">✦</div>
+      <h1>Welcome back</h1>
+      <p>Your learning journey continues here.<br>
+        Sign in to access your personal study space.
+      </p>
+    </div>
 
-      <div>
-        <div class="eyebrow">
-          <span class="eyebrow-dot"></span>
-          Your learning journey starts here
-        </div>
-
-        <h1>
-          Study smarter.<br>
-          Learn better.<br>
-          <span>Achieve more.</span>
-        </h1>
-
-        <p class="hero-description">
-          Welcome to TSATA – The Study Guide. Your personal academic
-          learning space, bringing study resources, intelligent learning
-          assistance and productivity tools together in one place.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="#access" class="btn btn-primary">Explore TSATA →</a>
-          <a href="#features" class="btn btn-outline">Discover Features</a>
-        </div>
-
-        <p class="hero-note">
-          A smarter approach to independent and collaborative learning.
-        </p>
+    <div class="login-card">
+      <div class="card-heading">Sign in to your account</div>
+      <div class="card-subheading">
+        Enter your registered email and password.
       </div>
 
-      <div class="preview">
+      <div class="notice" id="notice">
+        Secure login is being connected. Your account will be accessible once authentication setup is complete.
+      </div>
 
-        <div class="preview-top">
-          <div class="preview-title">Your learning space</div>
-          <div class="preview-status">STUDY SMARTER</div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            required
+          >
         </div>
 
-        <div class="welcome-box">
-          <small>WELCOME TO YOUR ACADEMIC SPACE</small>
-          <h3>Learn at your pace.</h3>
-          <p>Organise your studies and make every learning session count.</p>
-        </div>
-
-        <div class="preview-label">Discover your tools</div>
-
-        <div class="preview-item">
-          <div class="preview-icon">🤖</div>
-          <div>
-            <strong>TSATA AI</strong>
-            <small>Your intelligent study companion</small>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="password-input"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+            <button
+              type="button"
+              class="show-password"
+              id="showPassword"
+            >Show</button>
           </div>
         </div>
 
-        <div class="preview-item">
-          <div class="preview-icon">📚</div>
-          <div>
-            <strong>My Files</strong>
-            <small>Your personal study library</small>
-          </div>
+        <div class="form-options">
+          <a href="#" id="forgotLink">Forgot password?</a>
         </div>
 
-        <div class="preview-item">
-          <div class="preview-icon">📅</div>
-          <div>
-            <strong>Study Planner</strong>
-            <small>Organise your academic activities</small>
-          </div>
-        </div>
+        <button type="submit" class="submit-btn">
+          Sign In →
+        </button>
+      </form>
 
-        <div class="preview-item">
-          <div class="preview-icon">📊</div>
-          <div>
-            <strong>Progress Tracker</strong>
-            <small>Follow your learning progress</small>
-          </div>
-        </div>
+      <div class="register">
+        Don't have an account?
+        <a href="register.html">Create an account</a>
+      </div>
 
+      <div class="security-note">
+        Your personal learning space, protected by secure authentication.
       </div>
     </div>
-  </section>
 
-  <section class="content-section features" id="features">
-    <div class="container">
-
-      <div class="section-heading">
-        <div class="overline">What TSATA offers</div>
-        <h2>Everything you need to study better</h2>
-        <p>
-          A collection of tools designed to support your academic
-          organisation, understanding and learning progress.
-        </p>
-      </div>
-
-      <div class="feature-grid">
-
-        <div class="feature-card">
-          <div class="feature-icon">🤖</div>
-          <h3>TSATA AI</h3>
-          <p>Ask academic questions, understand difficult concepts and learn from your study materials.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">📚</div>
-          <h3>My Files</h3>
-          <p>Upload, organise and access your personal PDF study resources whenever you need them.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">📅</div>
-          <h3>Study Planner</h3>
-          <p>Plan your study activities, organise tasks and manage important academic dates.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">📈</div>
-          <h3>Progress Tracker</h3>
-          <p>Monitor your study activities, learning goals and personal academic progress.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">💬</div>
-          <h3>Discussion Centre</h3>
-          <p>Connect with fellow learners, exchange ideas and discuss academic topics.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">📝</div>
-          <h3>Learning Support</h3>
-          <p>Use learning resources, revision activities and other tools to strengthen your understanding.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="content-section" id="about">
-    <div class="container">
-      <div class="section-heading">
-        <div class="overline">About TSATA</div>
-        <h2>A personal space for better learning</h2>
-        <p>
-          TSATA – The Study Guide is designed to bring important
-          academic tools into one accessible learning platform.
-          It aims to make studying more organised, interactive and productive.
-        </p>
-      </div>
-
-      <div class="cta" id="access">
-        <h2>Your next learning journey starts here.</h2>
-        <p>
-          Create your account and access your personal academic space.
-        </p>
-        <a href="#" class="btn" id="startBtn">Student access coming soon</a>
-      </div>
-    </div>
-  </section>
-
+  </div>
 </main>
 
 <footer>
-  <div class="container footer-inner">
-    <div>
-      <strong>TSATA – The Study Guide</strong>
-      <div>Learn. Grow. Achieve.</div>
-    </div>
-    <div>© <span id="year"></span> TSATA. All rights reserved.</div>
-  </div>
+  © <span id="year"></span> TSATA – The Study Guide. All rights reserved.
 </footer>
 
 <script>
-  // Theme: system by default, with saved user preference
   const themeBtn = document.getElementById("themeBtn");
-  const savedTheme = localStorage.getItem("tsata-theme");
+
+  function getTheme() {
+    return localStorage.getItem("tsata-theme") || "system";
+  }
 
   function applyTheme(theme) {
-    const systemDark = window.matchMedia(
+    const dark = window.matchMedia(
       "(prefers-color-scheme: dark)"
     ).matches;
 
-    const actualTheme = theme === "system"
-      ? (systemDark ? "dark" : "light")
+    const actual = theme === "system"
+      ? (dark ? "dark" : "light")
       : theme;
 
-    document.documentElement.setAttribute("data-theme", actualTheme);
-    themeBtn.textContent = actualTheme === "dark" ? "☾" : "☀";
+    document.documentElement.setAttribute("data-theme", actual);
+
+    const names = {
+      system: "◐ System",
+      light: "☀ Light",
+      dark: "☾ Dark"
+    };
+
+    themeBtn.textContent = names[theme];
   }
 
-  applyTheme(savedTheme || "system");
+  applyTheme(getTheme());
 
   themeBtn.addEventListener("click", () => {
-    const current = document.documentElement.getAttribute("data-theme");
-    const next = current === "dark" ? "light" : "dark";
+    const themes = ["system", "light", "dark"];
+    const current = getTheme();
+    const next = themes[(themes.indexOf(current) + 1) % themes.length];
 
     localStorage.setItem("tsata-theme", next);
     applyTheme(next);
   });
 
-  // Mobile navigation
-  const menuBtn = document.getElementById("menuBtn");
-  const navLinks = document.getElementById("navLinks");
+  document.getElementById("showPassword").addEventListener("click", () => {
+    const password = document.getElementById("password");
+    const button = document.getElementById("showPassword");
 
-  menuBtn.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
-    menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+    if (password.type === "password") {
+      password.type = "text";
+      button.textContent = "Hide";
+    } else {
+      password.type = "password";
+      button.textContent = "Show";
+    }
   });
 
-  navLinks.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuBtn.textContent = "☰";
-    });
-  });
-
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-  // Authentication will be connected in a later development step.
-  document.getElementById("startBtn").addEventListener("click", event => {
+  document.getElementById("loginForm").addEventListener("submit", event => {
     event.preventDefault();
-    alert("Student registration and login will be available soon.");
+    document.getElementById("notice").style.display = "block";
   });
+
+  document.getElementById("forgotLink").addEventListener("click", event => {
+    event.preventDefault();
+    alert("Password recovery will be available after authentication is connected.");
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
