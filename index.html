@@ -2,739 +2,409 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#173B70">
-  <title>TSATA | The Study Guide</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173B70">
+<title>TSATA | Sign In</title>
 
-  <style>
-    :root {
-      --primary: #173B70;
-      --primary-hover: #102c55;
-      --soft-blue: #DCEAF7;
-      --background: #F5F8FC;
-      --surface: #FFFFFF;
-      --text: #202B3C;
-      --muted: #718096;
-      --border: #DCE3EC;
-      --input: #FFFFFF;
-      --shadow: 0 15px 45px rgba(23,59,112,.09);
-      --success: #16845b;
-      --danger: #c03939;
-    }
+<style>
+:root {
+  --primary: #173B70;
+  --secondary: #DCEAF7;
+  --background: #F5F8FC;
+  --surface: #FFFFFF;
+  --text: #202B3C;
+  --muted: #718096;
+  --border: #DCE3EC;
+}
 
-    [data-theme="dark"] {
-      --primary: #78A9E8;
-      --primary-hover: #9bc1f0;
-      --soft-blue: #263d58;
-      --background: #101927;
-      --surface: #192638;
-      --text: #F0F4FA;
-      --muted: #A2B0C2;
-      --border: #34445A;
-      --input: #142033;
-      --shadow: 0 15px 45px rgba(0,0,0,.2);
-      --success: #61d5a4;
-      --danger: #ff8888;
-    }
+[data-theme="dark"] {
+  --background: #101827;
+  --surface: #1B2738;
+  --text: #F3F6FA;
+  --muted: #A8B5C7;
+  --border: #354257;
+}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      min-height: 100vh;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--background);
-      color: var(--text);
-      transition: background .25s, color .25s;
-    }
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  transition: background .2s, color .2s;
+}
 
-    button, input, select {
-      font: inherit;
-    }
+.theme-button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px;
+}
 
-    .topbar {
-      height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 7%;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
+.login-container {
+  width: 100%;
+  max-width: 390px;
+}
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
+.brand {
+  text-align: center;
+  margin-bottom: 30px;
+}
 
-    .brand-icon {
-      width: 43px;
-      height: 43px;
-      background: var(--primary);
-      color: white;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      font-size: 22px;
-      font-weight: bold;
-    }
+.logo {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 12px;
+  background: var(--primary);
+  color: white;
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 25px;
+  font-weight: bold;
+}
 
-    .brand-name {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: .5px;
-      color: var(--text);
-    }
+.brand h1 {
+  color: var(--primary);
+  font-size: 27px;
+  letter-spacing: 1px;
+}
 
-    .brand-subtitle {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
+[data-theme="dark"] .brand h1 {
+  color: #8DB8F0;
+}
 
-    .theme-control {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+.brand p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
 
-    .theme-control select {
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--text);
-      outline: none;
-    }
+.login-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 30px 25px;
+  box-shadow: 0 10px 35px rgba(20, 45, 80, .06);
+}
 
-    .main {
-      min-height: calc(100vh - 76px);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 38px 16px;
-    }
+.login-card h2 {
+  font-size: 21px;
+  margin-bottom: 7px;
+}
 
-    .layout {
-      width: 100%;
-      max-width: 1000px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--surface);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 25px;
+}
 
-    .welcome-panel {
-      background: var(--primary);
-      color: white;
-      padding: 55px 38px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 570px;
-    }
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
 
-    .welcome-panel h1 {
-      font-size: 36px;
-      line-height: 1.2;
-      margin-bottom: 20px;
-    }
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
 
-    .welcome-panel p {
-      line-height: 1.8;
-      font-size: 15px;
-      color: #e2edfa;
-    }
+input:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(23,59,112,.10);
+}
 
-    .welcome-points {
-      margin-top: 35px;
-      display: grid;
-      gap: 18px;
-    }
+.password-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
 
-    .welcome-point {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      font-size: 14px;
-    }
+.password-row label {
+  margin: 0;
+}
 
-    .welcome-point span {
-      width: 29px;
-      height: 29px;
-      display: grid;
-      place-items: center;
-      background: rgba(255,255,255,.16);
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+.forgot {
+  color: var(--primary);
+  font-size: 12px;
+  text-decoration: none;
+}
 
-    .form-panel {
-      padding: 45px 38px;
-    }
+.primary-button {
+  width: 100%;
+  border: none;
+  border-radius: 9px;
+  padding: 14px;
+  background: var(--primary);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 3px;
+}
 
-    .form-heading {
-      margin-bottom: 27px;
-    }
+.primary-button:active {
+  transform: scale(.99);
+}
 
-    .form-heading h2 {
-      font-size: 27px;
-      margin-bottom: 8px;
-    }
+.switch {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 23px;
+}
 
-    .form-heading p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-    }
+.switch a {
+  color: var(--primary);
+  font-weight: bold;
+  text-decoration: none;
+}
 
-    .field {
-      margin-bottom: 17px;
-    }
+[data-theme="dark"] .switch a,
+[data-theme="dark"] .forgot {
+  color: #8DB8F0;
+}
 
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 25px;
+}
 
-    .field input,
-    .field select {
-      width: 100%;
-      height: 47px;
-      padding: 0 13px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: var(--input);
-      color: var(--text);
-      outline: none;
-      font-size: 14px;
-    }
+.hidden {
+  display: none;
+}
 
-    .field input:focus,
-    .field select:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(100,150,210,.15);
-    }
+.message {
+  font-size: 12px;
+  margin-top: 12px;
+  color: var(--muted);
+  text-align: center;
+}
 
-    .field input::placeholder {
-      color: var(--muted);
-    }
-
-    .password-wrap {
-      position: relative;
-    }
-
-    .password-wrap input {
-      padding-right: 65px;
-    }
-
-    .show-password {
-      position: absolute;
-      right: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: transparent;
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .primary-button {
-      width: 100%;
-      min-height: 49px;
-      border: none;
-      border-radius: 9px;
-      background: var(--primary);
-      color: white;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 7px;
-      transition: opacity .2s;
-    }
-
-    [data-theme="dark"] .primary-button {
-      color: #102033;
-    }
-
-    .primary-button:hover {
-      opacity: .9;
-    }
-
-    .switch-text {
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 22px;
-      line-height: 1.7;
-    }
-
-    .switch-text button {
-      background: none;
-      border: none;
-      color: var(--primary);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .notice {
-      display: none;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      line-height: 1.5;
-      margin-bottom: 17px;
-    }
-
-    .notice.error {
-      display: block;
-      background: rgba(192,57,57,.10);
-      color: var(--danger);
-    }
-
-    .notice.success {
-      display: block;
-      background: rgba(22,132,91,.10);
-      color: var(--success);
-    }
-
-    .security-note {
-      text-align: center;
-      margin-top: 24px;
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .footer {
-      text-align: center;
-      padding: 15px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    @media(max-width: 760px) {
-      .topbar {
-        padding: 0 17px;
-        height: 68px;
-      }
-
-      .brand-icon {
-        width: 38px;
-        height: 38px;
-      }
-
-      .brand-name {
-        font-size: 18px;
-      }
-
-      .layout {
-        max-width: 470px;
-        grid-template-columns: 1fr;
-      }
-
-      .welcome-panel {
-        min-height: auto;
-        padding: 28px 25px;
-      }
-
-      .welcome-panel h1 {
-        font-size: 27px;
-        margin-bottom: 10px;
-      }
-
-      .welcome-panel p {
-        font-size: 13px;
-      }
-
-      .welcome-points {
-        display: none;
-      }
-
-      .form-panel {
-        padding: 30px 23px;
-      }
-
-      .main {
-        align-items: flex-start;
-        padding: 25px 13px;
-      }
-
-      .form-heading h2 {
-        font-size: 24px;
-      }
-    }
-
-    @media(max-width: 370px) {
-      .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-
-      .theme-control select {
-        padding: 7px;
-        font-size: 12px;
-      }
-    }
-  </style>
+@media(max-width: 420px) {
+  .login-card {
+    padding: 25px 20px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-<header class="topbar">
+<button class="theme-button" id="themeButton" type="button">
+  ◐ Theme
+</button>
+
+<main class="login-container">
+
   <div class="brand">
-    <div class="brand-icon">T</div>
-    <div>
-      <div class="brand-name">TSATA</div>
-      <div class="brand-subtitle">THE STUDY GUIDE</div>
+    <div class="logo">T</div>
+    <h1>TSATA</h1>
+    <p>The Study Guide</p>
+  </div>
+
+  <section class="login-card" id="loginPanel">
+
+    <h2>Welcome back</h2>
+    <p class="subtitle">Sign in to continue learning.</p>
+
+    <form id="loginForm">
+
+      <label for="loginEmail">Email address</label>
+      <input
+        type="email"
+        id="loginEmail"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required
+      >
+
+      <div class="password-row">
+        <label for="loginPassword">Password</label>
+        <a href="#" class="forgot" id="forgotLink">Forgot password?</a>
+      </div>
+
+      <input
+        type="password"
+        id="loginPassword"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button class="primary-button" type="submit">
+        Sign In
+      </button>
+
+      <p class="message" id="loginMessage"></p>
+
+    </form>
+
+    <div class="switch">
+      New to TSATA?
+      <a href="#" id="showRegister">Create an account</a>
     </div>
+
+  </section>
+
+  <section class="login-card hidden" id="registerPanel">
+
+    <h2>Create account</h2>
+    <p class="subtitle">Register as a TSATA student.</p>
+
+    <form id="registerForm">
+
+      <label for="fullName">Full name</label>
+      <input type="text" id="fullName"
+        placeholder="Your full name" required>
+
+      <label for="registerEmail">Email address</label>
+      <input type="email" id="registerEmail"
+        placeholder="Your email address" required>
+
+      <label for="programme">Programme</label>
+      <select id="programme" required>
+        <option value="">Select programme</option>
+        <option>Monitoring and Evaluation</option>
+        <option>Public Health</option>
+        <option>Community Development</option>
+        <option>Marketing</option>
+        <option>Computing and Information Systems</option>
+        <option>Human Resource Management</option>
+        <option>Accounting</option>
+      </select>
+
+      <label for="year">Year of study</label>
+      <select id="year" required>
+        <option value="">Select year</option>
+        <option>1st Year</option>
+        <option>2nd Year</option>
+      </select>
+
+      <label for="registerPassword">Password</label>
+      <input type="password" id="registerPassword"
+        placeholder="Create a password" required minlength="8">
+
+      <label for="confirmPassword">Confirm password</label>
+      <input type="password" id="confirmPassword"
+        placeholder="Confirm your password" required minlength="8">
+
+      <button class="primary-button" type="submit">
+        Create Account
+      </button>
+
+      <p class="message" id="registerMessage"></p>
+
+    </form>
+
+    <div class="switch">
+      Already registered?
+      <a href="#" id="showLogin">Sign in</a>
+    </div>
+
+  </section>
+
+  <div class="footer">
+    © 2026 TSATA – The Study Guide
   </div>
 
-  <div class="theme-control">
-    <select id="themeSelect" aria-label="Choose appearance">
-      <option value="system">System theme</option>
-      <option value="light">Light mode</option>
-      <option value="dark">Dark mode</option>
-    </select>
-  </div>
-</header>
-
-<main class="main">
-  <div class="layout">
-
-    <section class="welcome-panel">
-      <h1>Your learning journey starts here.</h1>
-      <p>
-        Welcome to TSATA – The Study Guide.
-        Your academic companion for learning, organising
-        your studies and achieving your educational goals.
-      </p>
-
-      <div class="welcome-points">
-        <div class="welcome-point">
-          <span>✓</span> Organise your learning materials
-        </div>
-        <div class="welcome-point">
-          <span>✓</span> Learn with TSATA AI
-        </div>
-        <div class="welcome-point">
-          <span>✓</span> Track your academic progress
-        </div>
-        <div class="welcome-point">
-          <span>✓</span> Connect with fellow students
-        </div>
-      </div>
-    </section>
-
-    <section class="form-panel">
-
-      <div id="loginView">
-        <div class="form-heading">
-          <h2>Welcome back</h2>
-          <p>Sign in to continue to your TSATA account.</p>
-        </div>
-
-        <div id="loginNotice" class="notice"></div>
-
-        <form id="loginForm">
-          <div class="field">
-            <label for="loginEmail">Email address</label>
-            <input
-              type="email"
-              id="loginEmail"
-              placeholder="Enter your email address"
-              autocomplete="email"
-              required
-            >
-          </div>
-
-          <div class="field">
-            <label for="loginPassword">Password</label>
-            <div class="password-wrap">
-              <input
-                type="password"
-                id="loginPassword"
-                placeholder="Enter your password"
-                autocomplete="current-password"
-                required
-              >
-              <button type="button" class="show-password"
-                onclick="togglePassword('loginPassword',this)">
-                Show
-              </button>
-            </div>
-          </div>
-
-          <button type="submit" class="primary-button">
-            Sign In
-          </button>
-        </form>
-
-        <div class="switch-text">
-          Don't have an account?
-          <button type="button" onclick="showRegister()">
-            Create an account
-          </button>
-        </div>
-
-        <div class="security-note">
-          Secure student access · Email verification required
-        </div>
-      </div>
-
-      <div id="registerView" class="hidden">
-        <div class="form-heading">
-          <h2>Create your account</h2>
-          <p>Register as a TSATA student to get started.</p>
-        </div>
-
-        <div id="registerNotice" class="notice"></div>
-
-        <form id="registerForm">
-          <div class="field">
-            <label for="fullName">Full name</label>
-            <input
-              type="text"
-              id="fullName"
-              placeholder="Enter your full name"
-              autocomplete="name"
-              required
-            >
-          </div>
-
-          <div class="field">
-            <label for="registerEmail">Email address</label>
-            <input
-              type="email"
-              id="registerEmail"
-              placeholder="Enter your email address"
-              autocomplete="email"
-              required
-            >
-          </div>
-
-          <div class="field">
-            <label for="programme">Programme of study</label>
-            <select id="programme" required>
-              <option value="">Select your programme</option>
-              <option>Monitoring and Evaluation</option>
-              <option>Public Health</option>
-              <option>Community Development</option>
-              <option>Marketing</option>
-              <option>Computing and Information Systems</option>
-              <option>Human Resource Management</option>
-              <option>Accounting</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="year">Year of study</label>
-            <select id="year" required>
-              <option value="">Select your year</option>
-              <option value="1st Year">1st Year</option>
-              <option value="2nd Year">2nd Year</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="registerPassword">Password</label>
-            <div class="password-wrap">
-              <input
-                type="password"
-                id="registerPassword"
-                placeholder="Create a password"
-                autocomplete="new-password"
-                minlength="8"
-                required
-              >
-              <button type="button" class="show-password"
-                onclick="togglePassword('registerPassword',this)">
-                Show
-              </button>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="confirmPassword">Confirm password</label>
-            <div class="password-wrap">
-              <input
-                type="password"
-                id="confirmPassword"
-                placeholder="Enter password again"
-                autocomplete="new-password"
-                minlength="8"
-                required
-              >
-              <button type="button" class="show-password"
-                onclick="togglePassword('confirmPassword',this)">
-                Show
-              </button>
-            </div>
-          </div>
-
-          <button type="submit" class="primary-button">
-            Create Student Account
-          </button>
-        </form>
-
-        <div class="switch-text">
-          Already registered?
-          <button type="button" onclick="showLogin()">
-            Sign in
-          </button>
-        </div>
-
-        <div class="security-note">
-          You must verify your email before accessing TSATA.
-        </div>
-      </div>
-
-    </section>
-  </div>
 </main>
 
-<footer class="footer">
-  © <span id="yearNow"></span> TSATA – The Study Guide. All rights reserved.
-</footer>
-
 <script>
-  // Theme management
-  const themeSelect = document.getElementById("themeSelect");
+const loginPanel = document.getElementById("loginPanel");
+const registerPanel = document.getElementById("registerPanel");
 
-  function applyTheme(choice) {
-    const systemDark = window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches;
+document.getElementById("showRegister").onclick = function(e) {
+  e.preventDefault();
+  loginPanel.classList.add("hidden");
+  registerPanel.classList.remove("hidden");
+};
 
-    const theme = choice === "system"
-      ? (systemDark ? "dark" : "light")
-      : choice;
+document.getElementById("showLogin").onclick = function(e) {
+  e.preventDefault();
+  registerPanel.classList.add("hidden");
+  loginPanel.classList.remove("hidden");
+};
 
-    document.documentElement.setAttribute("data-theme", theme);
-    themeSelect.value = choice;
+document.getElementById("registerForm").onsubmit = function(e) {
+  e.preventDefault();
+
+  const password = document.getElementById("registerPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+
+  if (password !== confirm) {
+    document.getElementById("registerMessage").textContent =
+      "Your passwords do not match.";
+    return;
   }
 
-  const savedTheme = localStorage.getItem("tsata-theme") || "system";
-  applyTheme(savedTheme);
+  document.getElementById("registerMessage").textContent =
+    "Registration will be connected to secure account services next.";
+};
 
-  themeSelect.addEventListener("change", function() {
-    localStorage.setItem("tsata-theme", this.value);
-    applyTheme(this.value);
-  });
+document.getElementById("loginForm").onsubmit = function(e) {
+  e.preventDefault();
 
-  if (window.matchMedia) {
-    window.matchMedia("(prefers-color-scheme: dark)")
-      .addEventListener("change", function() {
-        if ((localStorage.getItem("tsata-theme") || "system") === "system") {
-          applyTheme("system");
-        }
-      });
-  }
+  document.getElementById("loginMessage").textContent =
+    "Secure sign-in connection will be configured next.";
+};
 
-  // Switch between login and registration
-  function showRegister() {
-    document.getElementById("loginView").classList.add("hidden");
-    document.getElementById("registerView").classList.remove("hidden");
-    clearNotices();
-    window.scrollTo({top: 0, behavior: "smooth"});
-  }
+document.getElementById("forgotLink").onclick = function(e) {
+  e.preventDefault();
 
-  function showLogin() {
-    document.getElementById("registerView").classList.add("hidden");
-    document.getElementById("loginView").classList.remove("hidden");
-    clearNotices();
-    window.scrollTo({top: 0, behavior: "smooth"});
-  }
+  document.getElementById("loginMessage").textContent =
+    "Password recovery will be available after account services are connected.";
+};
 
-  function clearNotices() {
-    ["loginNotice", "registerNotice"].forEach(id => {
-      const el = document.getElementById(id);
-      el.className = "notice";
-      el.textContent = "";
-    });
-  }
+// Theme preference
+const savedTheme = localStorage.getItem("tsata-theme");
+const prefersDark = window.matchMedia &&
+  window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-  function showNotice(id, message, type) {
-    const el = document.getElementById(id);
-    el.textContent = message;
-    el.className = "notice " + type;
-  }
+let theme = savedTheme || (prefersDark ? "dark" : "light");
 
-  // Show or hide password
-  function togglePassword(id, button) {
-    const input = document.getElementById(id);
-    const visible = input.type === "text";
-    input.type = visible ? "password" : "text";
-    button.textContent = visible ? "Show" : "Hide";
-  }
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", theme);
+  document.getElementById("themeButton").textContent =
+    theme === "dark" ? "☀ Light" : "◐ Dark";
+}
 
-  // Login form: backend connection comes next
-  document.getElementById("loginForm")
-    .addEventListener("submit", function(event) {
-      event.preventDefault();
+document.getElementById("themeButton").onclick = function() {
+  theme = theme === "dark" ? "light" : "dark";
+  localStorage.setItem("tsata-theme", theme);
+  applyTheme();
+};
 
-      showNotice(
-        "loginNotice",
-        "The login interface is ready. Secure account authentication will be connected in the next development stage.",
-        "success"
-      );
-    });
-
-  // Registration form: backend connection comes next
-  document.getElementById("registerForm")
-    .addEventListener("submit", function(event) {
-      event.preventDefault();
-
-      const password = document.getElementById("registerPassword").value;
-      const confirm = document.getElementById("confirmPassword").value;
-
-      if (password.length < 8) {
-        showNotice(
-          "registerNotice",
-          "Your password must contain at least 8 characters.",
-          "error"
-        );
-        return;
-      }
-
-      if (password !== confirm) {
-        showNotice(
-          "registerNotice",
-          "Your passwords do not match. Please check and try again.",
-          "error"
-        );
-        return;
-      }
-
-      showNotice(
-        "registerNotice",
-        "Your registration interface is ready. Account creation and email verification will be connected securely in the next development stage.",
-        "success"
-      );
-    });
-
-  document.getElementById("yearNow").textContent =
-    new Date().getFullYear();
+applyTheme();
 </script>
 
 </body>
