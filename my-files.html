@@ -1,0 +1,1023 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Files | TSATA – The Study Guide</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --primary:#38BDF8;
+  --primary-dark:#075985;
+  --light-blue:#E0F2FE;
+  --bg:#F5FAFE;
+  --surface:#FFFFFF;
+  --text:#153047;
+  --muted:#718096;
+  --border:#E2EDF5;
+  --danger:#DC2626;
+  --shadow:0 8px 28px rgba(7,89,133,.07);
+}
+body.dark {
+  --bg:#071B2B;
+  --surface:#102A40;
+  --text:#E8F5FF;
+  --muted:#A4B8C9;
+  --border:#24435B;
+  --light-blue:#173C57;
+  --shadow:0 8px 28px rgba(0,0,0,.2);
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  transition:.2s;
+}
+button,input,select {font:inherit}
+button {cursor:pointer}
+.topbar {
+  height:70px;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:20px;
+  font-weight:800;
+  color:var(--primary-dark);
+}
+body.dark .brand {color:var(--primary)}
+.brand-icon {
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  background:var(--primary);
+  color:white;
+  border-radius:12px;
+}
+.top-actions {display:flex;gap:9px}
+.top-actions a,.top-actions button {
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--text);
+  text-decoration:none;
+  padding:10px 13px;
+  border-radius:10px;
+}
+.container {
+  width:min(1180px,94%);
+  margin:32px auto;
+}
+.heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:25px;
+}
+.heading h1 {margin:0 0 8px;font-size:28px}
+.heading p {margin:0;color:var(--muted);font-size:14px}
+.btn {
+  border:0;
+  padding:12px 17px;
+  border-radius:10px;
+  font-weight:700;
+}
+.btn-primary {background:var(--primary);color:white}
+.btn-secondary {
+  background:var(--light-blue);
+  color:var(--primary-dark);
+}
+body.dark .btn-secondary {color:#D8F1FF}
+.btn-danger {
+  background:#FEE2E2;
+  color:#B91C1C;
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-bottom:23px;
+}
+.stat {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+.stat-label {font-size:13px;color:var(--muted)}
+.stat-value {font-size:25px;font-weight:800;margin-top:8px}
+.main-grid {
+  display:grid;
+  grid-template-columns:250px 1fr;
+  gap:20px;
+}
+.panel {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+.panel h3 {margin:0 0 17px;font-size:16px}
+.folder-list {display:flex;flex-direction:column;gap:7px}
+.folder {
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  text-align:left;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--text);
+  padding:12px;
+  border-radius:10px;
+}
+.folder:hover,.folder.active {
+  background:var(--light-blue);
+  color:var(--primary-dark);
+}
+body.dark .folder.active {color:#D8F1FF}
+.folder small {color:var(--muted)}
+.folder-create {
+  display:flex;
+  gap:7px;
+  margin-top:17px;
+}
+.folder-create input {
+  min-width:0;
+  width:100%;
+  padding:10px;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text);
+  border-radius:9px;
+}
+.folder-create button {
+  border:0;
+  background:var(--primary);
+  color:white;
+  border-radius:9px;
+  padding:0 13px;
+}
+.toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.search {
+  flex:1;
+  min-width:180px;
+  padding:12px 14px;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text);
+  border-radius:10px;
+}
+.toolbar select {
+  padding:12px;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text);
+  border-radius:10px;
+}
+.file-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.file-card {
+  min-width:0;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:15px;
+  background:var(--surface);
+}
+.file-top {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+}
+.pdf-icon {
+  width:43px;
+  height:48px;
+  border-radius:9px;
+  background:#FEE2E2;
+  color:#B91C1C;
+  display:grid;
+  place-items:center;
+  font-size:12px;
+  font-weight:800;
+  flex-shrink:0;
+}
+.file-name {
+  font-weight:700;
+  font-size:13px;
+  overflow-wrap:anywhere;
+  line-height:1.5;
+}
+.file-meta {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+.file-actions {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+.file-actions button {
+  flex:1;
+  min-width:65px;
+  padding:8px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--bg);
+  color:var(--text);
+  font-size:11px;
+  font-weight:700;
+}
+.file-actions .delete {color:var(--danger)}
+.empty {
+  grid-column:1/-1;
+  text-align:center;
+  color:var(--muted);
+  padding:55px 15px;
+  border:1px dashed var(--border);
+  border-radius:13px;
+}
+.empty-icon {font-size:35px;margin-bottom:10px}
+.upload-zone {
+  margin-top:20px;
+  border:2px dashed var(--primary);
+  border-radius:14px;
+  background:var(--light-blue);
+  padding:24px;
+  text-align:center;
+}
+.upload-zone strong {display:block;margin-bottom:7px}
+.upload-zone p {color:var(--muted);font-size:12px;margin:0 0 15px}
+.upload-zone input {display:none}
+.progress-wrap {
+  display:none;
+  margin-top:15px;
+  text-align:left;
+}
+.progress-track {
+  background:var(--border);
+  height:8px;
+  border-radius:10px;
+  overflow:hidden;
+}
+.progress-bar {
+  width:0%;
+  height:100%;
+  background:var(--primary);
+  transition:width .2s;
+}
+.progress-label {font-size:12px;color:var(--muted);margin-top:7px}
+.toast {
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:13px 18px;
+  background:#075985;
+  color:white;
+  border-radius:10px;
+  display:none;
+  z-index:20;
+  max-width:90%;
+  text-align:center;
+}
+.modal {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  z-index:30;
+}
+.modal-box {
+  width:min(500px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:var(--surface);
+  color:var(--text);
+  border-radius:17px;
+  padding:23px;
+}
+.modal-box h3 {margin:0 0 17px}
+.modal-box label {
+  display:block;
+  font-size:13px;
+  margin:13px 0 7px;
+  color:var(--muted);
+}
+.modal-box input,.modal-box select {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--bg);
+  color:var(--text);
+}
+.modal-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:9px;
+  margin-top:20px;
+}
+.footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:12px;
+}
+@media(max-width:760px) {
+  .main-grid {grid-template-columns:1fr}
+  .stats {grid-template-columns:1fr 1fr}
+  .file-grid {grid-template-columns:1fr}
+  .container {margin:22px auto}
+  .heading h1 {font-size:24px}
+}
+@media(max-width:420px) {
+  .stats {grid-template-columns:1fr}
+  .topbar {padding:0 3%}
+  .brand {font-size:17px}
+  .top-actions a,.top-actions button {padding:9px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">T</div>
+    <span>TSATA</span>
+  </div>
+  <div class="top-actions">
+    <a href="dashboard.html">← Dashboard</a>
+    <button id="themeBtn" type="button">☾</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="heading">
+    <div>
+      <h1>My Files</h1>
+      <p>Your private academic library. Keep your learning resources organised.</p>
+    </div>
+    <button class="btn btn-primary" id="uploadTopBtn">＋ Upload PDF</button>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-label">Total documents</div>
+      <div class="stat-value" id="totalFiles">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Folders</div>
+      <div class="stat-value" id="totalFolders">1</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Storage used</div>
+      <div class="stat-value" id="storageUsed">0 MB</div>
+    </div>
+  </section>
+
+  <div class="main-grid">
+
+    <aside class="panel">
+      <h3>My folders</h3>
+
+      <div class="folder-list" id="folderList">
+        <button class="folder active" data-folder="all">
+          <span>📚 All files</span>
+          <small id="allCount">0</small>
+        </button>
+      </div>
+
+      <div class="folder-create">
+        <input id="newFolderName" type="text" placeholder="New folder name">
+        <button id="createFolderBtn" title="Create folder">+</button>
+      </div>
+
+      <p style="font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px">
+        Folders help you organise your academic materials by subject or topic.
+      </p>
+    </aside>
+
+    <section class="panel">
+      <div class="toolbar">
+        <input class="search" id="searchInput" type="search"
+               placeholder="Search your documents...">
+
+        <select id="sortSelect">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+
+      <div class="file-grid" id="fileGrid">
+        <div class="empty">
+          <div class="empty-icon">📁</div>
+          Loading your files...
+        </div>
+      </div>
+
+      <div class="upload-zone">
+        <strong>Upload your study materials</strong>
+        <p>PDF files only · Maximum size 20 MB per file</p>
+        <button class="btn btn-primary" id="chooseFileBtn">
+          Choose PDF files
+        </button>
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple>
+
+        <div class="progress-wrap" id="progressWrap">
+          <div class="progress-track">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <div class="progress-label" id="progressLabel">Preparing upload...</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="folderModal">
+  <div class="modal-box">
+    <h3>Create folder</h3>
+    <label for="folderModalName">Folder name</label>
+    <input id="folderModalName" maxlength="60" placeholder="e.g. Research Methods">
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="cancelFolder">Cancel</button>
+      <button class="btn btn-primary" id="saveFolder">Create folder</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="previewModal">
+  <div class="modal-box" style="width:min(900px,100%)">
+    <h3 id="previewTitle">PDF preview</h3>
+    <iframe id="pdfFrame" title="PDF preview"
+      style="width:100%;height:65vh;border:1px solid var(--border);border-radius:10px">
+    </iframe>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="closePreview">Close</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  TSATA – The Study Guide<br>
+  Your learning. Your resources. Your academic success.
+</footer>
+
+<script>
+const SUPABASE_URL = "https://qjxearjgdsdwybrniqtg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_kJXaL1DGU8Hku3XkGcjpPA__tvj4d1L";
+
+const { createClient } = supabase;
+const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const BUCKET = "student-files";
+const MAX_FILE_SIZE = 20 * 1024 * 1024;
+
+let currentUser = null;
+let files = [];
+let folders = ["General"];
+let activeFolder = "all";
+let previewUrl = null;
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function showToast(message) {
+  $("toast").textContent = message;
+  $("toast").style.display = "block";
+  clearTimeout(showToast.timeout);
+  showToast.timeout = setTimeout(() => {
+    $("toast").style.display = "none";
+  }, 3500);
+}
+
+function formatSize(bytes) {
+  if (!bytes) return "0 KB";
+  if (bytes < 1024 * 1024) {
+    return (bytes / 1024).toFixed(1) + " KB";
+  }
+  return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+
+function formatDate(date) {
+  return new Date(date).toLocaleDateString(undefined, {
+    day:"numeric",month:"short",year:"numeric"
+  });
+}
+
+function safeFileName(name) {
+  return name
+    .normalize("NFKD")
+    .replace(/[^\w.-]+/g, "_")
+    .replace(/_+/g, "_")
+    .slice(-120) || "document.pdf";
+}
+
+/*
+  Folder information is stored in each user's browser.
+  Files themselves are stored privately in Supabase Storage.
+*/
+function folderStorageKey() {
+  return "tsata_folders_" + currentUser.id;
+}
+
+function loadFolders() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(folderStorageKey()) || "[]");
+    folders = ["General", ...saved.filter(
+      name => typeof name === "string" && name !== "General"
+    )];
+    folders = [...new Set(folders)];
+  } catch {
+    folders = ["General"];
+  }
+}
+
+function saveFolders() {
+  localStorage.setItem(
+    folderStorageKey(),
+    JSON.stringify(folders.filter(name => name !== "General"))
+  );
+}
+
+function folderOf(file) {
+  const parts = file.name.split("/");
+  return parts.length > 2 ? parts[1] : "General";
+}
+
+function getFileDisplayName(file) {
+  return file.name.split("/").pop();
+}
+
+function renderFolders() {
+  const counts = {};
+  files.forEach(file => {
+    const folder = folderOf(file);
+    counts[folder] = (counts[folder] || 0) + 1;
+  });
+
+  const buttons = [{
+    name:"all", label:"📚 All files", count:files.length
+  }];
+
+  folders.forEach(folder => {
+    buttons.push({
+      name:folder,
+      label:"📁 " + folder,
+      count:counts[folder] || 0
+    });
+  });
+
+  $("folderList").innerHTML = buttons.map(folder => `
+    <button class="folder ${activeFolder === folder.name ? "active" : ""}"
+      data-folder="${escapeHTML(folder.name)}">
+      <span>${escapeHTML(folder.label)}</span>
+      <small>${folder.count}</small>
+    </button>
+  `).join("");
+
+  document.querySelectorAll("[data-folder]").forEach(button => {
+    button.addEventListener("click", () => {
+      activeFolder = button.dataset.folder;
+      renderFolders();
+      renderFiles();
+    });
+  });
+
+  $("totalFolders").textContent = folders.length;
+  $("allCount").textContent = files.length;
+}
+
+function updateStats() {
+  const bytes = files.reduce(
+    (total, file) => total + Number(file.metadata?.size || 0), 0
+  );
+
+  $("totalFiles").textContent = files.length;
+  $("storageUsed").textContent =
+    bytes >= 1024 * 1024
+      ? (bytes / (1024 * 1024)).toFixed(2) + " MB"
+      : (bytes / 1024).toFixed(1) + " KB";
+
+  $("allCount").textContent = files.length;
+}
+
+function renderFiles() {
+  const search = $("searchInput").value.trim().toLowerCase();
+  const sort = $("sortSelect").value;
+
+  let visible = files.filter(file => {
+    const name = getFileDisplayName(file);
+    const folder = folderOf(file);
+
+    const matchesFolder =
+      activeFolder === "all" || folder === activeFolder;
+
+    const matchesSearch =
+      name.toLowerCase().includes(search) ||
+      folder.toLowerCase().includes(search);
+
+    return matchesFolder && matchesSearch;
+  });
+
+  visible.sort((a,b) => {
+    if (sort === "name") {
+      return getFileDisplayName(a).localeCompare(getFileDisplayName(b));
+    }
+    const dateA = new Date(a.created_at);
+    const dateB = new Date(b.created_at);
+    return sort === "oldest" ? dateA - dateB : dateB - dateA;
+  });
+
+  if (!visible.length) {
+    $("fileGrid").innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">📂</div>
+        <strong>No documents found</strong>
+        <p>Upload a PDF or choose another folder.</p>
+      </div>`;
+    return;
+  }
+
+  $("fileGrid").innerHTML = visible.map(file => {
+    const name = getFileDisplayName(file);
+    const id = encodeURIComponent(file.name);
+
+    return `
+      <article class="file-card">
+        <div class="file-top">
+          <div class="pdf-icon">PDF</div>
+          <div style="min-width:0">
+            <div class="file-name">${escapeHTML(name)}</div>
+            <div class="file-meta">
+              ${escapeHTML(folderOf(file))} ·
+              ${formatSize(file.metadata?.size || 0)}
+            </div>
+            <div class="file-meta">
+              Uploaded ${formatDate(file.created_at)}
+            </div>
+          </div>
+        </div>
+
+        <div class="file-actions">
+          <button data-action="preview" data-file="${id}">Preview</button>
+          <button data-action="download" data-file="${id}">Download</button>
+          <button class="delete" data-action="delete" data-file="${id}">Delete</button>
+        </div>
+      </article>`;
+  }).join("");
+
+  $("fileGrid").querySelectorAll("[data-action]").forEach(button => {
+    button.addEventListener("click", () => {
+      const path = decodeURIComponent(button.dataset.file);
+      const action = button.dataset.action;
+
+      if (action === "preview") previewFile(path);
+      if (action === "download") downloadFile(path);
+      if (action === "delete") deleteFile(path);
+    });
+  });
+}
+
+async function loadFiles() {
+  const prefix = currentUser.id + "/";
+
+  const { data, error } = await db.storage
+    .from(BUCKET)
+    .list(prefix, {
+      limit:1000,
+      sortBy:{ column:"created_at", order:"desc" }
+    });
+
+  if (error) {
+    console.error(error);
+    $("fileGrid").innerHTML = `
+      <div class="empty">
+        <strong>Could not load your files.</strong>
+        <p>Check your Storage bucket and access policies.</p>
+      </div>`;
+    showToast("Unable to load your files.");
+    return;
+  }
+
+  const entries = data || [];
+  const nested = [];
+
+  // List files stored inside the user's folder directories.
+  for (const entry of entries) {
+    if (entry.id === null) {
+      const folderPath = prefix + entry.name + "/";
+
+      const { data: children, error: childError } = await db.storage
+        .from(BUCKET)
+        .list(folderPath, {
+          limit:1000,
+          sortBy:{ column:"created_at", order:"desc" }
+        });
+
+      if (childError) {
+        console.error(childError);
+        continue;
+      }
+
+      (children || []).forEach(child => {
+        if (child.id !== null) {
+          nested.push({
+            ...child,
+            name:folderPath + child.name
+          });
+        }
+      });
+    } else {
+      nested.push(entry);
+    }
+  }
+
+  files = nested;
+  updateStats();
+  renderFolders();
+  renderFiles();
+}
+
+async function createFolder() {
+  const input = $("newFolderName");
+  const name = input.value.trim();
+
+  if (!name) {
+    showToast("Enter a folder name.");
+    return;
+  }
+
+  if (name === "all" || name.includes("/") || name.includes("\\")) {
+    showToast("Please enter a valid folder name.");
+    return;
+  }
+
+  if (folders.some(folder => folder.toLowerCase() === name.toLowerCase())) {
+    showToast("This folder already exists.");
+    return;
+  }
+
+  folders.push(name);
+  saveFolders();
+  input.value = "";
+  activeFolder = name;
+
+  renderFolders();
+  renderFiles();
+  showToast("Folder created.");
+}
+
+async function uploadFiles(fileList) {
+  const selected = Array.from(fileList || []);
+
+  if (!selected.length) return;
+
+  const valid = selected.filter(file => {
+    const isPdf =
+      file.type === "application/pdf" ||
+      file.name.toLowerCase().endsWith(".pdf");
+
+    if (!isPdf) {
+      showToast(file.name + " is not a PDF.");
+      return false;
+    }
+
+    if (file.size > MAX_FILE_SIZE) {
+      showToast(file.name + " exceeds the 20 MB limit.");
+      return false;
+    }
+
+    return true;
+  });
+
+  if (!valid.length) return;
+
+  $("progressWrap").style.display = "block";
+  $("progressBar").style.width = "0%";
+
+  let completed = 0;
+  let failures = 0;
+
+  for (const file of valid) {
+    const folder = activeFolder === "all" ? "General" : activeFolder;
+    const path = [
+      currentUser.id,
+      folder,
+      Date.now() + "_" + crypto.randomUUID() + "_" + safeFileName(file.name)
+    ].join("/");
+
+    $("progressLabel").textContent =
+      "Uploading " + file.name + "...";
+
+    const { error } = await db.storage
+      .from(BUCKET)
+      .upload(path, file, {
+        contentType:"application/pdf",
+        cacheControl:"3600",
+        upsert:false
+      });
+
+    if (error) {
+      console.error(error);
+      failures++;
+    } else {
+      completed++;
+    }
+
+    $("progressBar").style.width =
+      Math.round(((completed + failures) / valid.length) * 100) + "%";
+  }
+
+  $("progressLabel").textContent =
+    completed + " uploaded · " + failures + " failed";
+
+  await loadFiles();
+
+  if (completed && !failures) {
+    showToast("All selected PDFs uploaded successfully.");
+  } else if (completed) {
+    showToast(completed + " uploaded. " + failures + " failed.");
+  } else {
+    showToast("Upload failed. Check your Storage policies.");
+  }
+
+  $("fileInput").value = "";
+
+  setTimeout(() => {
+    $("progressWrap").style.display = "none";
+  }, 3500);
+}
+
+async function getSignedUrl(path) {
+  const { data, error } = await db.storage
+    .from(BUCKET)
+    .createSignedUrl(path, 300);
+
+  if (error) {
+    console.error(error);
+    showToast("Unable to access this document.");
+    return null;
+  }
+
+  return data.signedUrl;
+}
+
+async function previewFile(path) {
+  const url = await getSignedUrl(path);
+  if (!url) return;
+
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  $("previewTitle").textContent = getFileDisplayName({name:path});
+  $("pdfFrame").src = url;
+  $("previewModal").style.display = "flex";
+}
+
+async function downloadFile(path) {
+  const url = await getSignedUrl(path);
+  if (!url) return;
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = getFileDisplayName({name:path});
+  link.target = "_blank";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+async function deleteFile(path) {
+  const name = getFileDisplayName({name:path});
+
+  if (!confirm('Delete "' + name + '" permanently?')) return;
+
+  const { error } = await db.storage
+    .from(BUCKET)
+    .remove([path]);
+
+  if (error) {
+    console.error(error);
+    showToast("Could not delete this file.");
+    return;
+  }
+
+  files = files.filter(file => file.name !== path);
+  updateStats();
+  renderFolders();
+  renderFiles();
+  showToast("Document deleted.");
+}
+
+async function initialisePage() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error || !data.session) {
+    window.location.href = "index.html";
+    return;
+  }
+
+  currentUser = data.session.user;
+  loadFolders();
+  await loadFiles();
+}
+
+$("uploadTopBtn").addEventListener("click", () => {
+  $("fileInput").click();
+});
+
+$("chooseFileBtn").addEventListener("click", () => {
+  $("fileInput").click();
+});
+
+$("fileInput").addEventListener("change", event => {
+  uploadFiles(event.target.files);
+});
+
+$("createFolderBtn").addEventListener("click", createFolder);
+
+$("newFolderName").addEventListener("keydown", event => {
+  if (event.key === "Enter") createFolder();
+});
+
+$("searchInput").addEventListener("input", renderFiles);
+$("sortSelect").addEventListener("change", renderFiles);
+
+$("closePreview").addEventListener("click", () => {
+  $("pdfFrame").src = "about:blank";
+  $("previewModal").style.display = "none";
+});
+
+$("previewModal").addEventListener("click", event => {
+  if (event.target === $("previewModal")) {
+    $("pdfFrame").src = "about:blank";
+    $("previewModal").style.display = "none";
+  }
+});
+
+$("themeBtn").addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  const dark = document.body.classList.contains("dark");
+  localStorage.setItem("tsata_theme", dark ? "dark" : "light");
+  $("themeBtn").textContent = dark ? "☀" : "☾";
+});
+
+if (localStorage.getItem("tsata_theme") === "dark") {
+  document.body.classList.add("dark");
+  $("themeBtn").textContent = "☀";
+}
+
+initialisePage();
+</script>
+
+</body>
+</html>
