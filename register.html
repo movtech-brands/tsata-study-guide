@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#38BDF8">
-<title>Create Account | TSATA</title>
+<title>Create Account | TSATA – The Study Guide</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -18,7 +18,6 @@
   --text:#163047;
   --muted:#64748B;
   --border:#DCEAF3;
-  --background:#F4FAFE;
 }
 
 * {
@@ -237,6 +236,7 @@ a:hover {
   .card {
     padding:23px 19px;
   }
+
   .brand h1 {
     font-size:24px;
   }
@@ -274,8 +274,8 @@ and academic progress in one place.
       id="fullName"
       placeholder="Enter your full name"
       autocomplete="name"
-      required
-      minlength="2">
+      minlength="2"
+      required>
   </div>
 
   <div class="form-group">
@@ -290,9 +290,11 @@ and academic progress in one place.
 
   <div class="form-group">
     <label for="programme">Programme of study</label>
+
     <select id="programme" required disabled>
-      <option value="">Connecting to programmes...</option>
+      <option value="">Loading programmes...</option>
     </select>
+
     <p class="hint" id="programmeHint">
       Connecting to the TSATA database...
     </p>
@@ -309,6 +311,7 @@ and academic progress in one place.
 
   <div class="form-group">
     <label for="password">Password</label>
+
     <div class="password-wrap">
       <input
         type="password"
@@ -317,14 +320,19 @@ and academic progress in one place.
         autocomplete="new-password"
         minlength="8"
         required>
-      <button type="button" class="show-password"
+
+      <button
+        type="button"
+        class="show-password"
         data-target="password">Show</button>
     </div>
+
     <p class="hint">Use at least 8 characters.</p>
   </div>
 
   <div class="form-group">
     <label for="confirmPassword">Confirm password</label>
+
     <div class="password-wrap">
       <input
         type="password"
@@ -333,13 +341,19 @@ and academic progress in one place.
         autocomplete="new-password"
         minlength="8"
         required>
-      <button type="button" class="show-password"
+
+      <button
+        type="button"
+        class="show-password"
         data-target="confirmPassword">Show</button>
     </div>
   </div>
 
-  <button type="submit" id="submitBtn"
-    class="submit-btn" disabled>
+  <button
+    type="submit"
+    id="submitBtn"
+    class="submit-btn"
+    disabled>
     Create Account
   </button>
 
@@ -361,19 +375,20 @@ Your learning. Your resources. Your academic success.
 </main>
 
 <script>
-// ========================================
+
+// ==========================================
 // SUPABASE CONFIGURATION
-// ========================================
+// ==========================================
 
 const SUPABASE_URL =
-  "https://qjxearjgdsdwybrniqtg.supabase.co";
+"https://qjxearjgdsdwybrniqtg.supabase.co";
 
 const SUPABASE_KEY =
-  "sb_publishable_kJXa1L DGU8Hku3XkGcjpPA__tvj4d1L";
+"sb_publishable_kJXaL1DGU8Hku3XkGcjpPA__tvj4d1L";
 
-// ========================================
+// ==========================================
 // PAGE ELEMENTS
-// ========================================
+// ==========================================
 
 const programmeSelect =
 document.getElementById("programme");
@@ -393,16 +408,30 @@ new Date().getFullYear();
 let supabaseClient = null;
 let programmesLoaded = false;
 
-// ========================================
+// ==========================================
+// MESSAGE HANDLER
+// ==========================================
+
+function showMessage(text,type="error") {
+  messageBox.textContent = text;
+  messageBox.className = "message show " + type;
+}
+
+function clearMessage() {
+  messageBox.textContent = "";
+  messageBox.className = "message";
+}
+
+// ==========================================
 // INITIALISE SUPABASE
-// ========================================
+// ==========================================
 
 function initialiseSupabase() {
 
-  if (!window.supabase ||
-      !window.supabase.createClient) {
+  if(!window.supabase ||
+     !window.supabase.createClient) {
     throw new Error(
-      "Supabase library failed to load. Check your internet connection."
+      "Supabase library could not load. Check your internet connection."
     );
   }
 
@@ -419,23 +448,9 @@ function initialiseSupabase() {
   );
 }
 
-// ========================================
-// MESSAGE HANDLER
-// ========================================
-
-function showMessage(text,type="error") {
-  messageBox.textContent = text;
-  messageBox.className = "message show " + type;
-}
-
-function clearMessage() {
-  messageBox.textContent = "";
-  messageBox.className = "message";
-}
-
-// ========================================
-// LOAD PROGRAMMES THROUGH REST API
-// ========================================
+// ==========================================
+// LOAD PROGRAMMES
+// ==========================================
 
 async function loadProgrammes() {
 
@@ -449,34 +464,27 @@ async function loadProgrammes() {
   programmeHint.textContent =
     "Connecting to the TSATA database...";
 
+  const controller = new AbortController();
+
+  const timeoutId = setTimeout(()=>{
+    controller.abort();
+  },10000);
+
   try {
 
     const apiUrl =
       SUPABASE_URL +
       "/rest/v1/programmes?select=id,name,is_active&is_active=eq.true&order=name";
 
-    const controller = new AbortController();
-
-    const timeoutId = setTimeout(() => {
-      controller.abort();
-    },10000);
-
-    let response;
-
-    try {
-      response = await fetch(apiUrl,{
-        method:"GET",
-        headers:{
-          "apikey":SUPABASE_KEY,
-          "Authorization":"Bearer "+SUPABASE_KEY,
-          "Accept":"application/json"
-        },
-        signal:controller.signal,
-        cache:"no-store"
-      });
-    } finally {
-      clearTimeout(timeoutId);
-    }
+    const response = await fetch(apiUrl,{
+      method:"GET",
+      headers:{
+        "apikey":SUPABASE_KEY,
+        "Accept":"application/json"
+      },
+      signal:controller.signal,
+      cache:"no-store"
+    });
 
     const responseText = await response.text();
 
@@ -489,20 +497,12 @@ async function loadProgrammes() {
       );
     }
 
-    let programmes;
-
-    try {
-      programmes = JSON.parse(responseText);
-    } catch(e) {
-      throw new Error(
-        "Supabase returned an invalid response."
-      );
-    }
+    const programmes = JSON.parse(responseText);
 
     if(!Array.isArray(programmes) ||
        programmes.length===0) {
       throw new Error(
-        "No active programmes were returned by the database."
+        "No active programmes were returned."
       );
     }
 
@@ -535,19 +535,19 @@ async function loadProgrammes() {
 
     console.error("TSATA PROGRAMME ERROR:",error);
 
+    let errorText = error.message;
+
+    if(error.name==="AbortError") {
+      errorText =
+        "Connection timeout. Supabase did not respond within 10 seconds.";
+    }
+
     programmeSelect.innerHTML =
       '<option value="">Programme loading failed</option>';
 
     programmeSelect.disabled = true;
     submitBtn.disabled = true;
     programmesLoaded = false;
-
-    let errorText = error.message;
-
-    if(error.name==="AbortError") {
-      errorText =
-        "Connection timeout: Supabase did not respond within 10 seconds.";
-    }
 
     programmeHint.textContent = errorText;
     programmeHint.style.color="#DC2626";
@@ -556,12 +556,15 @@ async function loadProgrammes() {
       "Programme loading failed: "+errorText,
       "error"
     );
+
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 
-// ========================================
+// ==========================================
 // PASSWORD VISIBILITY
-// ========================================
+// ==========================================
 
 document.querySelectorAll(".show-password")
 .forEach(button=>{
@@ -584,9 +587,9 @@ document.querySelectorAll(".show-password")
 
 });
 
-// ========================================
-// STUDENT REGISTRATION
-// ========================================
+// ==========================================
+// REGISTER STUDENT
+// ==========================================
 
 document.getElementById("registerForm")
 .addEventListener("submit",async function(event){
@@ -594,9 +597,9 @@ document.getElementById("registerForm")
   event.preventDefault();
   clearMessage();
 
-  if(!programmesLoaded) {
+  if(!programmesLoaded || !supabaseClient) {
     showMessage(
-      "Programmes have not loaded. Please reload the page."
+      "Programmes are not available. Please reload the page."
     );
     return;
   }
@@ -669,7 +672,7 @@ document.getElementById("registerForm")
     if(data.session) {
 
       showMessage(
-        "Your account has been created successfully. Redirecting to your dashboard...",
+        "Your account has been created successfully. Redirecting...",
         "success"
       );
 
@@ -680,7 +683,7 @@ document.getElementById("registerForm")
     } else {
 
       showMessage(
-        "Your account has been created. Please check your email for account confirmation before signing in.",
+        "Your account has been created. Please check your email for confirmation before signing in.",
         "success"
       );
 
@@ -697,18 +700,18 @@ document.getElementById("registerForm")
 
     submitBtn.disabled=false;
     submitBtn.textContent="Create Account";
+
   }
 
 });
 
-// ========================================
+// ==========================================
 // START PAGE
-// ========================================
+// ==========================================
 
 (async function(){
 
   try {
-
     initialiseSupabase();
     await loadProgrammes();
 
