@@ -2,618 +2,689 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#38BDF8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#38BDF8">
+  <title>Create Account | TSATA – The Study Guide</title>
 
-    <title>Create Account | TSATA</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <style>
-        :root {
-            --sky: #38BDF8;
-            --sky-dark: #0284C7;
-            --light-blue: #E0F2FE;
-            --deep-blue: #075985;
-            --white: #FFFFFF;
-            --text: #16415B;
-            --muted: #64748B;
-            --border: #DCEAF3;
-            --danger: #DC2626;
-            --success: #15803D;
-        }
+  <style>
+    :root {
+      --sky: #38BDF8;
+      --blue: #075985;
+      --light-blue: #E0F2FE;
+      --white: #FFFFFF;
+      --text: #163047;
+      --muted: #64748B;
+      --border: #DCEAF3;
+      --background: #F4FAFE;
+      --danger: #DC2626;
+      --success: #15803D;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            min-height: 100vh;
-            background:
-                radial-gradient(circle at 5% 5%, #E0F2FE 0, transparent 30%),
-                radial-gradient(circle at 95% 95%, #BAE6FD 0, transparent 30%),
-                #FFFFFF;
-            font-family: Arial, Helvetica, sans-serif;
-            color: var(--text);
-            padding: 30px 16px;
-        }
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #E0F2FE, #FFFFFF 55%, #F0F9FF);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px 15px;
+    }
 
-        .page {
-            width: 100%;
-            max-width: 480px;
-            margin: auto;
-        }
+    .container {
+      width: 100%;
+      max-width: 490px;
+    }
 
-        .brand {
-            text-align: center;
-            margin-bottom: 25px;
-        }
+    .brand {
+      text-align: center;
+      margin-bottom: 22px;
+    }
 
-        .logo {
-            width: 58px;
-            height: 58px;
-            border-radius: 18px;
-            background: linear-gradient(135deg, #38BDF8, #0284C7);
-            color: white;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 0 auto 12px;
-            font-size: 25px;
-            font-weight: 800;
-            box-shadow: 0 8px 22px rgba(56, 189, 248, 0.25);
-        }
+    .brand-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--sky), var(--blue));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      font-weight: bold;
+      box-shadow: 0 8px 20px rgba(7, 89, 133, 0.18);
+    }
 
-        .brand h1 {
-            color: var(--deep-blue);
-            font-size: 27px;
-            letter-spacing: -0.5px;
-        }
+    .brand h1 {
+      font-size: 27px;
+      color: var(--blue);
+      letter-spacing: -1px;
+    }
 
-        .brand p {
-            color: var(--muted);
-            font-size: 13px;
-            margin-top: 6px;
-        }
+    .brand p {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
 
-        .card {
-            background: white;
-            border: 1px solid #E6F1F8;
-            border-radius: 20px;
-            padding: 28px;
-            box-shadow: 0 15px 45px rgba(7, 89, 133, 0.08);
-        }
+    .card {
+      background: var(--white);
+      border: 1px solid rgba(186, 220, 240, 0.8);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 15px 45px rgba(7, 89, 133, 0.09);
+    }
 
-        .card h2 {
-            color: var(--deep-blue);
-            font-size: 23px;
-            margin-bottom: 7px;
-        }
+    .card h2 {
+      font-size: 23px;
+      margin-bottom: 7px;
+      color: #123B59;
+    }
 
-        .intro {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.6;
-            margin-bottom: 24px;
-        }
+    .intro {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
 
-        .form-group {
-            margin-bottom: 17px;
-        }
+    .form-group {
+      margin-bottom: 16px;
+    }
 
-        label {
-            display: block;
-            font-size: 13px;
-            font-weight: 700;
-            color: #334155;
-            margin-bottom: 8px;
-        }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: #23445D;
+    }
 
-        input, select {
-            width: 100%;
-            padding: 13px 14px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: #FFFFFF;
-            color: var(--text);
-            font-size: 14px;
-            outline: none;
-            transition: 0.2s;
-        }
+    input, select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      background: #FBFDFF;
+      color: var(--text);
+      font-size: 14px;
+      transition: 0.2s;
+    }
 
-        input:focus, select:focus {
-            border-color: var(--sky);
-            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.13);
-        }
+    input:focus, select:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+      background: white;
+    }
 
-        input::placeholder {
-            color: #94A3B8;
-        }
+    select:disabled {
+      background: #F1F5F9;
+      cursor: not-allowed;
+    }
 
-        .password-wrap {
-            position: relative;
-        }
+    .password-wrap {
+      position: relative;
+    }
 
-        .password-wrap input {
-            padding-right: 75px;
-        }
+    .password-wrap input {
+      padding-right: 75px;
+    }
 
-        .toggle-password {
-            position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            border: none;
-            background: none;
-            color: var(--sky-dark);
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-        }
+    .show-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 5px;
+    }
 
-        .hint {
-            color: #94A3B8;
-            font-size: 11px;
-            margin-top: 6px;
-        }
+    .hint {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
 
-        .submit-btn {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #38BDF8, #0284C7);
-            color: white;
-            border: none;
-            border-radius: 11px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 7px;
-            transition: 0.2s;
-        }
+    .message {
+      display: none;
+      padding: 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      overflow-wrap: anywhere;
+    }
 
-        .submit-btn:hover {
-            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
-            transform: translateY(-1px);
-        }
+    .message.error {
+      display: block;
+      color: #991B1B;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+    }
 
-        .submit-btn:disabled {
-            opacity: 0.65;
-            cursor: not-allowed;
-            transform: none;
-        }
+    .message.success {
+      display: block;
+      color: #166534;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+    }
 
-        .message {
-            display: none;
-            padding: 12px 14px;
-            border-radius: 10px;
-            font-size: 13px;
-            line-height: 1.5;
-            margin-bottom: 17px;
-        }
+    .message.info {
+      display: block;
+      color: #075985;
+      background: #F0F9FF;
+      border: 1px solid #BAE6FD;
+    }
 
-        .message.error {
-            display: block;
-            background: #FEF2F2;
-            color: var(--danger);
-            border: 1px solid #FECACA;
-        }
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--sky), var(--blue));
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 5px;
+      transition: 0.2s;
+    }
 
-        .message.success {
-            display: block;
-            background: #F0FDF4;
-            color: var(--success);
-            border: 1px solid #BBF7D0;
-        }
+    .submit-btn:hover {
+      opacity: 0.93;
+      transform: translateY(-1px);
+    }
 
-        .login-link {
-            text-align: center;
-            margin-top: 22px;
-            font-size: 13px;
-            color: var(--muted);
-        }
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
 
-        .login-link a {
-            color: var(--sky-dark);
-            font-weight: 700;
-            text-decoration: none;
-        }
+    .login-link {
+      text-align: center;
+      margin-top: 21px;
+      font-size: 13px;
+      color: var(--muted);
+    }
 
-        .login-link a:hover {
-            text-decoration: underline;
-        }
+    a {
+      color: var(--blue);
+      font-weight: bold;
+      text-decoration: none;
+    }
 
-        .footer {
-            text-align: center;
-            color: #94A3B8;
-            font-size: 11px;
-            margin-top: 25px;
-        }
+    a:hover {
+      text-decoration: underline;
+    }
 
-        @media (max-width: 480px) {
-            body {
-                padding: 22px 13px;
-            }
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 11px;
+      color: #8496A7;
+    }
 
-            .card {
-                padding: 23px 19px;
-            }
-        }
-    </style>
+    @media (max-width: 420px) {
+      .card {
+        padding: 23px 19px;
+      }
+
+      .brand h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="page">
+  <main class="container">
 
-    <div class="brand">
-        <div class="logo">T</div>
-        <h1>TSATA</h1>
-        <p>The Study Guide</p>
-    </div>
+    <header class="brand">
+      <div class="brand-icon">T</div>
+      <h1>TSATA</h1>
+      <p>The Study Guide · Your academic success starts here</p>
+    </header>
 
-    <div class="card">
+    <section class="card">
 
-        <h2>Create your account</h2>
+      <h2>Create your account</h2>
+      <p class="intro">
+        Join TSATA and organise your learning resources, study activities
+        and academic progress in one place.
+      </p>
 
-        <p class="intro">
-            Join TSATA and take control of your learning,
-            study resources and academic progress.
-        </p>
+      <div id="message" class="message" role="alert"></div>
 
-        <div id="message" class="message"></div>
+      <form id="registerForm">
 
-        <form id="registerForm">
-
-            <div class="form-group">
-                <label for="fullName">Full name</label>
-                <input
-                    type="text"
-                    id="fullName"
-                    placeholder="Enter your full name"
-                    autocomplete="name"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="email">Email address</label>
-                <input
-                    type="email"
-                    id="email"
-                    placeholder="Enter your email address"
-                    autocomplete="email"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="programme">Programme of study</label>
-                <select id="programme" required>
-                    <option value="">Loading programmes...</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="studyYear">Study year</label>
-                <select id="studyYear" required>
-                    <option value="">Select your study year</option>
-                    <option value="First Year">First Year</option>
-                    <option value="Second Year">Second Year</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="password">Password</label>
-
-                <div class="password-wrap">
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Create a password"
-                        autocomplete="new-password"
-                        minlength="8"
-                        required
-                    >
-
-                    <button
-                        type="button"
-                        class="toggle-password"
-                        onclick="togglePassword('password', this)"
-                    >Show</button>
-                </div>
-
-                <p class="hint">Use at least 8 characters.</p>
-            </div>
-
-            <div class="form-group">
-                <label for="confirmPassword">Confirm password</label>
-
-                <div class="password-wrap">
-                    <input
-                        type="password"
-                        id="confirmPassword"
-                        placeholder="Enter your password again"
-                        autocomplete="new-password"
-                        required
-                    >
-
-                    <button
-                        type="button"
-                        class="toggle-password"
-                        onclick="togglePassword('confirmPassword', this)"
-                    >Show</button>
-                </div>
-            </div>
-
-            <button
-                type="submit"
-                class="submit-btn"
-                id="submitBtn"
-            >
-                Create Account
-            </button>
-
-        </form>
-
-        <div class="login-link">
-            Already have an account?
-            <a href="login.html">Sign in</a>
+        <div class="form-group">
+          <label for="fullName">Full name</label>
+          <input
+            type="text"
+            id="fullName"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+            minlength="2"
+          >
         </div>
 
-    </div>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            required
+          >
+        </div>
 
-    <div class="footer">
-        © 2026 TSATA – The Study Guide
-        <br><br>
-        Your learning. Your resources. Your academic success.
-    </div>
+        <div class="form-group">
+          <label for="programme">Programme of study</label>
+          <select id="programme" required disabled>
+            <option value="">Loading programmes...</option>
+          </select>
+          <p class="hint" id="programmeHint">
+            Please wait while we retrieve the available programmes.
+          </p>
+        </div>
 
-</div>
+        <div class="form-group">
+          <label for="studyYear">Study year</label>
+          <select id="studyYear" required>
+            <option value="">Select your study year</option>
+            <option value="First Year">First Year</option>
+            <option value="Second Year">Second Year</option>
+          </select>
+        </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              placeholder="Create a password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            >
+            <button
+              type="button"
+              class="show-password"
+              data-target="password"
+            >Show</button>
+          </div>
+          <p class="hint">Use at least 8 characters.</p>
+        </div>
 
-<script>
+        <div class="form-group">
+          <label for="confirmPassword">Confirm password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Enter your password again"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            >
+            <button
+              type="button"
+              class="show-password"
+              data-target="confirmPassword"
+            >Show</button>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="submit-btn" disabled>
+          Create Account
+        </button>
+
+      </form>
+
+      <div class="login-link">
+        Already have an account?
+        <a href="login.html">Sign in</a>
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      © <span id="year"></span> TSATA – The Study Guide
+      <br>
+      Your learning. Your resources. Your academic success.
+    </footer>
+
+  </main>
+
+  <script>
+    // ==========================================
+    // SUPABASE CONFIGURATION
+    // ==========================================
+
     const SUPABASE_URL =
-        "https://qjxearjgdsdwybrniqtg.supabase.co";
+      "https://qjxearjgdsdwybrniqtg.supabase.co";
 
     const SUPABASE_KEY =
-    "sb_publishable_kJXa1L1DGU8Hku3XkGcjpPA__tvj4d1L";
+      "sb_publishable_kJXa1L1DGU8Hku3XkGcjpPA__tvj4d1L";
 
-    const supabase = window.supabase.createClient(
+    // ==========================================
+    // INITIALISE SUPABASE
+    // ==========================================
+
+    const messageBox = document.getElementById("message");
+    const programmeSelect = document.getElementById("programme");
+    const programmeHint = document.getElementById("programmeHint");
+    const submitBtn = document.getElementById("submitBtn");
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    let supabaseClient = null;
+    let programmesLoaded = false;
+
+    function showMessage(text, type = "error") {
+      messageBox.textContent = text;
+      messageBox.className = "message " + type;
+      messageBox.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+    }
+
+    function clearMessage() {
+      messageBox.textContent = "";
+      messageBox.className = "message";
+    }
+
+    function setProgrammeError(text) {
+      programmeSelect.innerHTML =
+        '<option value="">Unable to load programmes</option>';
+
+      programmeSelect.disabled = true;
+      submitBtn.disabled = true;
+      programmesLoaded = false;
+      programmeHint.textContent = text;
+      programmeHint.style.color = "#DC2626";
+    }
+
+    function initialiseSupabase() {
+      if (!window.supabase || !window.supabase.createClient) {
+        throw new Error(
+          "Supabase library could not load. Check your internet connection and reload the page."
+        );
+      }
+
+      supabaseClient = window.supabase.createClient(
         SUPABASE_URL,
         SUPABASE_KEY,
         {
-            auth: {
-                persistSession: true,
-                autoRefreshToken: true,
-                detectSessionInUrl: true
-            }
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
+          }
         }
-    );
+      );
 
-    const programmeSelect = document.getElementById("programme");
-    const registerForm = document.getElementById("registerForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const messageBox = document.getElementById("message");
-
-    let programmesLoaded = false;
-
-    function showMessage(message, type) {
-        messageBox.textContent = message;
-        messageBox.className = "message " + type;
+      return supabaseClient;
     }
 
-    function hideMessage() {
-        messageBox.textContent = "";
-        messageBox.className = "message";
-    }
-
-    function togglePassword(inputId, button) {
-        const input = document.getElementById(inputId);
-
-        if (input.type === "password") {
-            input.type = "text";
-            button.textContent = "Hide";
-        } else {
-            input.type = "password";
-            button.textContent = "Show";
-        }
-    }
+    // ==========================================
+    // LOAD PROGRAMMES
+    // ==========================================
 
     async function loadProgrammes() {
-
-        programmeSelect.innerHTML =
-            '<option value="">Loading programmes...</option>';
-
-        try {
-
-            const { data, error } = await supabase
-                .from("programmes")
-                .select("id, name")
-                .eq("is_active", true)
-                .order("name");
-
-            if (error) throw error;
-
-            if (!data || data.length === 0) {
-                throw new Error("No active programmes were found.");
-            }
-
-            programmeSelect.innerHTML =
-                '<option value="">Select your programme</option>';
-
-            data.forEach(programme => {
-
-                const option = document.createElement("option");
-
-                option.value = programme.id;
-                option.textContent = programme.name;
-
-                programmeSelect.appendChild(option);
-
-            });
-
-            programmesLoaded = true;
-
-        } catch (error) {
-
-            console.error("Programme loading error:", error);
-
-            programmeSelect.innerHTML =
-                '<option value="">Unable to load programmes</option>';
-
-            showMessage(
-                "We could not load the programmes. Please refresh the page or try again.",
-                "error"
-            );
-
+      try {
+        if (!supabaseClient) {
+          initialiseSupabase();
         }
-    }
 
-    async function checkExistingSession() {
+        programmeSelect.disabled = true;
+        programmeSelect.innerHTML =
+          '<option value="">Loading programmes...</option>';
 
-        const { data, error } = await supabase.auth.getSession();
+        const { data, error } = await supabaseClient
+          .from("programmes")
+          .select("id, name")
+          .eq("is_active", true)
+          .order("name", { ascending: true });
 
         if (error) {
-            console.error(error);
-            return;
+          console.error("Programme loading error:", error);
+          throw error;
         }
 
-        if (data.session) {
-            window.location.replace("dashboard.html");
+        if (!data || data.length === 0) {
+          setProgrammeError(
+            "No active programmes were found. Please contact the administrator."
+          );
+          return;
         }
+
+        programmeSelect.innerHTML =
+          '<option value="">Select your programme</option>';
+
+        data.forEach(programme => {
+          const option = document.createElement("option");
+          option.value = programme.id;
+          option.textContent = programme.name;
+          programmeSelect.appendChild(option);
+        });
+
+        programmeSelect.disabled = false;
+        programmesLoaded = true;
+        submitBtn.disabled = false;
+
+        programmeHint.textContent =
+          data.length + " programmes available. Select your programme.";
+
+        programmeHint.style.color = "#15803D";
+
+      } catch (error) {
+        console.error(error);
+
+        let explanation =
+          error.message || "An unexpected error occurred.";
+
+        if (
+          error.message &&
+          error.message.toLowerCase().includes("fetch")
+        ) {
+          explanation =
+            "Could not connect to Supabase. Check your internet connection and Supabase project URL.";
+        }
+
+        setProgrammeError(
+          "Programme list could not be loaded: " + explanation
+        );
+
+        showMessage(
+          "We could not load the programme list. Please check your connection and reload the page.",
+          "error"
+        );
+      }
     }
 
-    registerForm.addEventListener("submit", async function(event) {
+    // ==========================================
+    // SHOW / HIDE PASSWORD
+    // ==========================================
 
+    document.querySelectorAll(".show-password").forEach(button => {
+      button.addEventListener("click", () => {
+        const target = document.getElementById(
+          button.dataset.target
+        );
+
+        if (target.type === "password") {
+          target.type = "text";
+          button.textContent = "Hide";
+        } else {
+          target.type = "password";
+          button.textContent = "Show";
+        }
+      });
+    });
+
+    // ==========================================
+    // REGISTRATION
+    // ==========================================
+
+    document.getElementById("registerForm").addEventListener(
+      "submit",
+      async function(event) {
         event.preventDefault();
+        clearMessage();
 
-        hideMessage();
-
-        if (!programmesLoaded) {
-            showMessage(
-                "Programmes are not ready yet. Please refresh and try again.",
-                "error"
-            );
-            return;
+        if (!programmesLoaded || !supabaseClient) {
+          showMessage(
+            "The programme list is not ready. Please reload the page and try again."
+          );
+          return;
         }
 
         const fullName =
-            document.getElementById("fullName").value.trim();
+          document.getElementById("fullName").value.trim();
 
         const email =
-            document.getElementById("email").value.trim().toLowerCase();
+          document.getElementById("email").value.trim();
 
         const programmeId =
-            document.getElementById("programme").value;
+          programmeSelect.value;
 
         const studyYear =
-            document.getElementById("studyYear").value;
+          document.getElementById("studyYear").value;
 
         const password =
-            document.getElementById("password").value;
+          document.getElementById("password").value;
 
         const confirmPassword =
-            document.getElementById("confirmPassword").value;
+          document.getElementById("confirmPassword").value;
 
         if (!fullName || !email || !programmeId || !studyYear) {
-            showMessage(
-                "Please complete all the required fields.",
-                "error"
-            );
-            return;
+          showMessage("Please complete all required fields.");
+          return;
         }
 
         if (password.length < 8) {
-            showMessage(
-                "Your password must contain at least 8 characters.",
-                "error"
-            );
-            return;
+          showMessage(
+            "Your password must contain at least 8 characters."
+          );
+          return;
         }
 
         if (password !== confirmPassword) {
-            showMessage(
-                "The passwords do not match. Please check them.",
-                "error"
-            );
-            return;
+          showMessage("Your passwords do not match.");
+          return;
         }
 
         submitBtn.disabled = true;
         submitBtn.textContent = "Creating your account...";
 
         try {
+          const { data, error } =
+            await supabaseClient.auth.signUp({
+              email: email,
+              password: password,
 
-            const { data, error } = await supabase.auth.signUp({
-
-                email: email,
-
-                password: password,
-
-                options: {
-                    data: {
-                        full_name: fullName,
-                        programme_id: programmeId,
-                        study_year: studyYear
-                    }
+              options: {
+                data: {
+                  full_name: fullName,
+                  programme_id: programmeId,
+                  study_year: studyYear
                 }
-
+              }
             });
 
-            if (error) throw error;
+          if (error) {
+            throw error;
+          }
 
-            if (data.session) {
+          if (!data.user) {
+            throw new Error(
+              "Account creation could not be confirmed. Please try again."
+            );
+          }
 
-                showMessage(
-                    "Your account has been created successfully. Opening your dashboard...",
-                    "success"
-                );
+          // Email confirmation is disabled in the current
+          // project setup, so a session should be returned.
+          if (data.session) {
+            showMessage(
+              "Your account has been created successfully. Opening your dashboard...",
+              "success"
+            );
 
-                setTimeout(() => {
-                    window.location.replace("dashboard.html");
-                }, 1000);
+            setTimeout(() => {
+              window.location.replace("dashboard.html");
+            }, 1200);
 
-            } else {
+            return;
+          }
 
-                showMessage(
-                    "Your account was created, but no active session was returned. Check your Supabase email confirmation settings before signing in.",
-                    "success"
-                );
+          // If email confirmation is enabled later,
+          // the user will need to verify their email.
+          showMessage(
+            "Your account has been created. Please check your email to confirm your account before signing in.",
+            "success"
+          );
 
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Create Account";
-
-            }
+          submitBtn.textContent = "Account Created";
 
         } catch (error) {
+          console.error("Registration error:", error);
 
-            console.error("Registration error:", error);
+          showMessage(
+            error.message ||
+            "Registration failed. Please try again."
+          );
 
-            let errorMessage = error.message ||
-                "Something went wrong while creating your account.";
-
-            if (
-                errorMessage.toLowerCase().includes("already registered") ||
-                errorMessage.toLowerCase().includes("already exists")
-            ) {
-                errorMessage =
-                    "An account with this email already exists. Please sign in instead.";
-            }
-
-            showMessage(errorMessage, "error");
-
-            submitBtn.disabled = false;
-            submitBtn.textContent = "Create Account";
-
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Create Account";
         }
+      }
+    );
 
-    });
+    // ==========================================
+    // START PAGE
+    // ==========================================
 
-    loadProgrammes();
-    checkExistingSession();
-</script>
+    (async function startPage() {
+      try {
+        initialiseSupabase();
+        await loadProgrammes();
+      } catch (error) {
+        console.error(error);
+
+        setProgrammeError(
+          "Supabase could not initialise. Please reload the page."
+        );
+
+        showMessage(error.message || "Page initialisation failed.");
+      }
+    })();
+
+  </script>
 
 </body>
 </html>
