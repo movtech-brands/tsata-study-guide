@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#38BDF8">
+
+    <title>Sign In | TSATA – The Study Guide</title>
+
+    <style>
+        :root {
+            --sky: #38BDF8;
+            --sky-dark: #0284C7;
+            --light-blue: #E0F2FE;
+            --deep-blue: #075985;
+            --white: #FFFFFF;
+            --text: #16415B;
+            --muted: #64748B;
+            --border: #DCEAF3;
+            --danger: #DC2626;
+            --success: #15803D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 25px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 5% 5%, #E0F2FE 0, transparent 32%),
+                radial-gradient(circle at 95% 95%, #BAE6FD 0, transparent 32%),
+                #FFFFFF;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 27px;
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #38BDF8, #0284C7);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 13px;
+            font-size: 29px;
+            font-weight: 800;
+            box-shadow: 0 9px 25px rgba(56, 189, 248, 0.25);
+        }
+
+        .brand h1 {
+            color: var(--deep-blue);
+            font-size: 29px;
+            letter-spacing: -0.5px;
+        }
+
+        .brand p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #E6F1F8;
+            border-radius: 21px;
+            padding: 30px;
+            box-shadow: 0 15px 45px rgba(7, 89, 133, 0.08);
+        }
+
+        .card h2 {
+            font-size: 24px;
+            color: var(--deep-blue);
+            margin-bottom: 8px;
+        }
+
+        .intro {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 26px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--sky);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.13);
+        }
+
+        input::placeholder {
+            color: #94A3B8;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 75px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--sky-dark);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2px 0 22px;
+            gap: 10px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .remember input {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--sky-dark);
+        }
+
+        .forgot {
+            color: var(--sky-dark);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .forgot:hover {
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #38BDF8, #0284C7);
+            color: white;
+            border: none;
+            border-radius: 11px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            display: none;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .message.error {
+            display: block;
+            background: #FEF2F2;
+            color: var(--danger);
+            border: 1px solid #FECACA;
+        }
+
+        .message.success {
+            display: block;
+            background: #F0FDF4;
+            color: var(--success);
+            border: 1px solid #BBF7D0;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 24px 0;
+            color: #94A3B8;
+            font-size: 11px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            height: 1px;
+            background: #E2E8F0;
+            flex: 1;
+        }
+
+        .register-link {
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .register-link a {
+            color: var(--sky-dark);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 27px;
+            color: #94A3B8;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="brand">
+        <div class="logo">T</div>
+        <h1>TSATA</h1>
+        <p>The Study Guide</p>
+    </div>
+
+    <div class="card">
+
+        <h2>Welcome back!</h2>
+
+        <p class="intro">
+            Sign in to access your study materials,
+            academic tools and learning progress.
+        </p>
+
+        <div id="message" class="message"></div>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="email">Email address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email address"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <div class="password-wrap">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        onclick="togglePassword()"
+                    >Show</button>
+                </div>
+            </div>
+
+            <div class="options">
+
+                <label class="remember">
+                    <input type="checkbox" id="rememberMe" checked>
+                    Keep me signed in
+                </label>
+
+                <a href="forgot-password.html" class="forgot">
+                    Forgot password?
+                </a>
+
+            </div>
+
+            <button
+                type="submit"
+                class="submit-btn"
+                id="submitBtn"
+            >
+                Sign In
+            </button>
+
+        </form>
+
+        <div class="divider">OR</div>
+
+        <div class="register-link">
+            Don't have an account?
+            <a href="register.html">Create account</a>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2026 TSATA – The Study Guide
+        <br>
+        Your learning. Your resources. Your academic success.
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+    const SUPABASE_URL =
+        "https://qjxearjgdsdwybrniqtg.supabase.co";
+
+    const SUPABASE_KEY =
+        "sb_publishable_kJXa1L1DGU8Hku3XkGcjpPA__tvj4d1L";
+
+    const supabase = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY,
+        {
+            auth: {
+                persistSession: true,
+                autoRefreshToken: true,
+                detectSessionInUrl: true
+            }
+        }
+    );
+
+    const loginForm = document.getElementById("loginForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const messageBox = document.getElementById("message");
+
+    function showMessage(message, type) {
+        messageBox.textContent = message;
+        messageBox.className = "message " + type;
+    }
+
+    function hideMessage() {
+        messageBox.textContent = "";
+        messageBox.className = "message";
+    }
+
+    function togglePassword() {
+        const password = document.getElementById("password");
+        const button = document.querySelector(".toggle-password");
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "Hide";
+        } else {
+            password.type = "password";
+            button.textContent = "Show";
+        }
+    }
+
+    async function redirectByRole(userId) {
+
+        const { data: profile, error } = await supabase
+            .from("profiles")
+            .select("role")
+            .eq("id", userId)
+            .maybeSingle();
+
+        if (error) {
+            console.error("Profile lookup error:", error);
+            throw new Error(
+                "Your account was authenticated, but your profile could not be loaded. Please contact the administrator."
+            );
+        }
+
+        if (!profile) {
+            throw new Error(
+                "Your account profile has not been created yet. Please contact the administrator."
+            );
+        }
+
+        if (profile.role === "admin") {
+            window.location.replace("admin.html");
+        } else {
+            window.location.replace("dashboard.html");
+        }
+    }
+
+    async function checkExistingSession() {
+
+        try {
+            const { data, error } = await supabase.auth.getSession();
+
+            if (error) throw error;
+
+            if (data.session) {
+                await redirectByRole(data.session.user.id);
+            }
+
+        } catch (error) {
+            console.error("Session check:", error);
+        }
+    }
+
+    loginForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+        hideMessage();
+
+        const email = document
+            .getElementById("email")
+            .value.trim()
+            .toLowerCase();
+
+        const password = document
+            .getElementById("password")
+            .value;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Signing in...";
+
+        try {
+
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+
+            if (error) throw error;
+
+            if (!data.user) {
+                throw new Error("We could not verify your account.");
+            }
+
+            showMessage(
+                "Login successful. Preparing your learning space...",
+                "success"
+            );
+
+            await redirectByRole(data.user.id);
+
+        } catch (error) {
+
+            console.error("Login error:", error);
+
+            let errorMessage = error.message ||
+                "Unable to sign in. Please try again.";
+
+            if (
+                errorMessage.toLowerCase().includes("invalid login credentials")
+            ) {
+                errorMessage =
+                    "Incorrect email address or password. Please check your details and try again.";
+            }
+
+            showMessage(errorMessage, "error");
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Sign In";
+
+        }
+
+    });
+
+    checkExistingSession();
+</script>
+
+</body>
+</html>
