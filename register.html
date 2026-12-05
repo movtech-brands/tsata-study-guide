@@ -456,76 +456,84 @@
     // ==========================================
 
     async function loadProgrammes() {
-      try {
-        if (!supabaseClient) {
-          initialiseSupabase();
+    
+async function loadProgrammes() {
+  const timeout = new Promise((_, reject) => {
+    setTimeout(() => {
+      reject(new Error(
+        "TIMEOUT: Supabase did not respond within 10 seconds."
+      ));
+    }, 10000);
+  });
+
+  try {
+    programmeSelect.disabled = true;
+    submitBtn.disabled = true;
+
+    programmeSelect.innerHTML =
+      '<option value="">Connecting to database...</option>';
+
+    programmeHint.textContent = "Testing Supabase connection...";
+
+    const request = fetch(
+      SUPABASE_URL +
+      "/rest/v1/programmes?select=id,name,is_active&is_active=eq.true&order=name",
+      {
+        method: "GET",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY,
+          "Accept": "application/json"
         }
-
-        programmeSelect.disabled = true;
-        programmeSelect.innerHTML =
-          '<option value="">Loading programmes...</option>';
-
-        const { data, error } = await supabaseClient
-          .from("programmes")
-          .select("id, name")
-          .eq("is_active", true)
-          .order("name", { ascending: true });
-
-        if (error) {
-          console.error("Programme loading error:", error);
-          throw error;
-        }
-
-        if (!data || data.length === 0) {
-          setProgrammeError(
-            "No active programmes were found. Please contact the administrator."
-          );
-          return;
-        }
-
-        programmeSelect.innerHTML =
-          '<option value="">Select your programme</option>';
-
-        data.forEach(programme => {
-          const option = document.createElement("option");
-          option.value = programme.id;
-          option.textContent = programme.name;
-          programmeSelect.appendChild(option);
-        });
-
-        programmeSelect.disabled = false;
-        programmesLoaded = true;
-        submitBtn.disabled = false;
-
-        programmeHint.textContent =
-          data.length + " programmes available. Select your programme.";
-
-        programmeHint.style.color = "#15803D";
-
-      } catch (error) {
-        console.error(error);
-
-        let explanation =
-          error.message || "An unexpected error occurred.";
-
-        if (
-          error.message &&
-          error.message.toLowerCase().includes("fetch")
-        ) {
-          explanation =
-            "Could not connect to Supabase. Check your internet connection and Supabase project URL.";
-        }
-
-        setProgrammeError(
-          "Programme list could not be loaded: " + explanation
-        );
-
-        showMessage(
-          "We could not load the programme list. Please check your connection and reload the page.",
-          "error"
-        );
       }
+    );
+
+    const response = await Promise.race([request, timeout]);
+
+    const responseText = await response.text();
+
+    if (!response.ok) {
+      throw new Error(
+        "HTTP " + response.status + ": " + responseText
+      );
     }
+
+    const programmes = JSON.parse(responseText);
+
+    if (!programmes.length) {
+      throw new Error("No programmes were returned by Supabase.");
+    }
+
+    programmeSelect.innerHTML =
+      '<option value="">Select your programme</option>';
+
+    programmes.forEach(programme => {
+      const option = document.createElement("option");
+      option.value = programme.id;
+      option.textContent = programme.name;
+      programmeSelect.appendChild(option);
+    });
+
+    programmeSelect.disabled = false;
+    submitBtn.disabled = false;
+    programmesLoaded = true;
+
+    programmeHint.textContent =
+      programmes.length + " programmes loaded successfully.";
+
+    programmeHint.style.color = "#15803D";
+
+    clearMessage();
+
+  } catch (error) {
+    console.error("TSATA CONNECTION TEST:", error);
+
+    setProgrammeError(error.message);
+
+    showMessage(error.message, "error");
+  }
+}
+
 
     // ==========================================
     // SHOW / HIDE PASSWORD
