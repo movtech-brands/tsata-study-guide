@@ -283,131 +283,6 @@ button {
     text-decoration:none;
 }
 
-/* TIMER */
-
-.timer-panel {
-    background:linear-gradient(135deg,#E0F2FE,#F0F9FF);
-    border:1px solid #BAE6FD;
-    color:#075985;
-    border-radius:17px;
-    padding:23px;
-}
-
-body.dark .timer-panel {
-    background:linear-gradient(135deg,#153D58,#18334A);
-    border-color:#285A78;
-    color:#E6F4FF;
-}
-
-.timer-heading {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-}
-
-.timer-heading h2 {
-    font-size:17px;
-}
-
-.timer-heading span {
-    font-size:11px;
-    opacity:.75;
-}
-
-.timer-modes {
-    display:flex;
-    gap:7px;
-    margin-top:19px;
-}
-
-.mode-btn {
-    flex:1;
-    padding:10px 5px;
-    border:1px solid rgba(2,132,199,.2);
-    border-radius:9px;
-    color:inherit;
-    background:rgba(255,255,255,.45);
-    font-size:11px;
-    font-weight:700;
-}
-
-.mode-btn.active {
-    background:#0284C7;
-    color:white;
-    border-color:#0284C7;
-}
-
-.timer-display {
-    font-size:62px;
-    font-weight:800;
-    letter-spacing:2px;
-    text-align:center;
-    margin:24px 0 7px;
-    font-variant-numeric:tabular-nums;
-}
-
-.timer-caption {
-    text-align:center;
-    font-size:12px;
-    opacity:.75;
-}
-
-.timer-controls {
-    display:flex;
-    justify-content:center;
-    gap:10px;
-    margin-top:22px;
-}
-
-.timer-btn {
-    border:0;
-    border-radius:10px;
-    padding:12px 24px;
-    font-size:13px;
-    font-weight:700;
-    background:#0284C7;
-    color:white;
-}
-
-.timer-btn.secondary {
-    background:rgba(255,255,255,.65);
-    color:#075985;
-    border:1px solid rgba(2,132,199,.2);
-}
-
-body.dark .timer-btn.secondary {
-    background:#23445D;
-    color:white;
-}
-
-.timer-custom {
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    margin-top:17px;
-    font-size:11px;
-}
-
-.timer-custom input {
-    width:55px;
-    padding:7px;
-    border:1px solid rgba(2,132,199,.3);
-    border-radius:7px;
-    text-align:center;
-    background:rgba(255,255,255,.8);
-    color:#075985;
-}
-
-.timer-custom button {
-    border:0;
-    background:transparent;
-    color:#0284C7;
-    font-size:11px;
-    font-weight:700;
-}
-
 /* PROGRESS */
 
 .progress-list {
@@ -750,19 +625,11 @@ body.dark .timer-btn.secondary {
     .panel {
         padding:17px;
     }
-
-    .timer-display {
-        font-size:53px;
-    }
 }
 
 @media(max-width:360px) {
-    .timer-modes {
-        gap:4px;
-    }
-
-    .mode-btn {
-        font-size:9px;
+    .quick-grid {
+        grid-template-columns:1fr;
     }
 }
 </style>
@@ -839,55 +706,8 @@ body.dark .timer-btn.secondary {
 
         <section class="content-grid">
 
-            <!-- LEFT -->
+            <!-- LEFT COLUMN -->
             <div class="left-column">
-
-                <!-- TIMER -->
-                <section class="timer-panel">
-
-                    <div class="timer-heading">
-                        <h2>Study Timer</h2>
-                        <span id="timerModeLabel">FOCUS SESSION</span>
-                    </div>
-
-                    <div class="timer-modes">
-                        <button class="mode-btn active" data-mode="focus">
-                            Focus
-                        </button>
-
-                        <button class="mode-btn" data-mode="short_break">
-                            Short Break
-                        </button>
-
-                        <button class="mode-btn" data-mode="long_break">
-                            Long Break
-                        </button>
-                    </div>
-
-                    <div class="timer-display" id="timerDisplay">25:00</div>
-
-                    <div class="timer-caption" id="timerCaption">
-                        Time to concentrate on your studies
-                    </div>
-
-                    <div class="timer-controls">
-                        <button class="timer-btn" id="startPauseBtn">
-                            Start
-                        </button>
-
-                        <button class="timer-btn secondary" id="resetBtn">
-                            Reset
-                        </button>
-                    </div>
-
-                    <div class="timer-custom">
-                        <label for="customMinutes">Custom focus:</label>
-                        <input type="number" id="customMinutes" min="1" max="180" value="25">
-                        <span>minutes</span>
-                        <button id="applyCustomBtn">Apply</button>
-                    </div>
-
-                </section>
 
                 <!-- PROGRESS -->
                 <section class="panel">
@@ -924,6 +744,12 @@ body.dark .timer-btn.secondary {
 
                     <div class="quick-grid">
 
+                        <a href="study-timer.html" class="quick-link">
+                            <span>⏱️</span>
+                            <strong>Study Timer</strong>
+                            <small>Focus and track study time</small>
+                        </a>
+
                         <a href="my-files.html" class="quick-link">
                             <span>📚</span>
                             <strong>My Files</strong>
@@ -948,13 +774,19 @@ body.dark .timer-btn.secondary {
                             <small>Connect with learners</small>
                         </a>
 
+                        <a href="progress.html" class="quick-link">
+                            <span>📊</span>
+                            <strong>Progress Tracker</strong>
+                            <small>Monitor your achievements</small>
+                        </a>
+
                     </div>
 
                 </section>
 
             </div>
 
-            <!-- RIGHT -->
+            <!-- RIGHT COLUMN -->
             <div class="right-column">
 
                 <!-- DEADLINES -->
@@ -1047,6 +879,10 @@ body.dark .timer-btn.secondary {
         <span>⌂</span> Dashboard
     </a>
 
+    <a href="study-timer.html" class="nav-link">
+        <span>⏱</span> Study Timer
+    </a>
+
     <a href="my-files.html" class="nav-link">
         <span>▤</span> My Files
     </a>
@@ -1094,7 +930,7 @@ const SUPABASE_URL =
     "https://qjxearjgdsdwybrniqtg.supabase.co";
 
 const SUPABASE_KEY =
-    "sb_publishable_kJXa1L1DGU8Hku3XkGcjpPA__tvj4d1L";
+    "sb_publishable_kJXaL1DGU8Hku3XkGcjpPA__tvj4d1L";
 
 const supabase = window.supabase.createClient(
     SUPABASE_URL,
@@ -1122,6 +958,7 @@ const $ = id => document.getElementById(id);
 
 function showToast(message) {
     const toast = $("toast");
+
     toast.textContent = message;
     toast.style.display = "block";
 
@@ -1142,13 +979,25 @@ function formatTimeAgo(dateValue) {
     if (!dateValue) return "Recently";
 
     const date = new Date(dateValue);
-    const seconds = Math.floor((Date.now() - date.getTime()) / 1000);
+
+    const seconds = Math.floor(
+        (Date.now() - date.getTime()) / 1000
+    );
 
     if (!Number.isFinite(seconds)) return "Recently";
     if (seconds < 60) return "Just now";
-    if (seconds < 3600) return Math.floor(seconds / 60) + " minutes ago";
-    if (seconds < 86400) return Math.floor(seconds / 3600) + " hours ago";
-    if (seconds < 604800) return Math.floor(seconds / 86400) + " days ago";
+
+    if (seconds < 3600) {
+        return Math.floor(seconds / 60) + " minutes ago";
+    }
+
+    if (seconds < 86400) {
+        return Math.floor(seconds / 3600) + " hours ago";
+    }
+
+    if (seconds < 604800) {
+        return Math.floor(seconds / 86400) + " days ago";
+    }
 
     return formatDate(date);
 }
@@ -1219,9 +1068,10 @@ async function initializeDashboard() {
 
         await loadProfile();
 
+        if (!currentProfile) return;
+
         await loadDashboardData();
 
-        /* Refresh dashboard when records change in this tab */
         supabase.auth.onAuthStateChange((event,session) => {
             if (event === "SIGNED_OUT" || !session) {
                 window.location.replace("login.html");
@@ -1261,15 +1111,20 @@ async function loadProfile() {
     currentProfile = data;
 
     const name = data.full_name || "Student";
+
     const programme =
         data.programmes?.name || "Programme not specified";
 
-    $("welcomeTitle").textContent = "Welcome back, " + name.split(" ")[0] + "!";
+    $("welcomeTitle").textContent =
+        "Welcome back, " + name.split(" ")[0] + "!";
+
     $("welcomeSubtitle").textContent =
         "Your academic journey continues. Let's make today productive.";
 
     $("profileInitials").textContent = getInitials(name);
+
     $("drawerName").textContent = name;
+
     $("drawerProgramme").textContent =
         programme + " • " + (data.study_year || "Student");
 
@@ -1324,6 +1179,7 @@ function renderStatistics() {
     ).length;
 
     const now = new Date();
+
     const today = new Date(
         now.getFullYear(),
         now.getMonth(),
@@ -1352,10 +1208,13 @@ function renderStatistics() {
         );
 
     const hours = Math.floor(focusSeconds / 3600);
+
     const minutes = Math.floor((focusSeconds % 3600) / 60);
 
     $("studyHours").textContent = hours + "h " + minutes + "m";
+
     $("completedTasks").textContent = completed;
+
     $("upcomingDeadlines").textContent = upcoming;
 }
 
@@ -1389,6 +1248,7 @@ function renderProgress() {
 
         return `
             <div class="progress-item">
+
                 <div class="progress-title">
                     ${category.name}
                 </div>
@@ -1402,6 +1262,7 @@ function renderProgress() {
                          style="width:${percentage}%">
                     </div>
                 </div>
+
             </div>
         `;
 
@@ -1450,6 +1311,7 @@ function renderDeadlines() {
     $("deadlineList").innerHTML = tasks.map(task => {
 
         const due = new Date(task.due_date + "T00:00:00");
+
         const overdue = due < today;
 
         return `
@@ -1461,6 +1323,7 @@ function renderDeadlines() {
 
                 <div class="task-info">
                     <strong>${escapeHTML(task.title)}</strong>
+
                     <small>
                         ${escapeHTML(categoryLabel(task.category))}
                         ·
@@ -1511,6 +1374,7 @@ function renderActivity() {
 
                 <div class="task-info">
                     <strong>${escapeHTML(task.title)}</strong>
+
                     <small>
                         ${escapeHTML(status)}
                         ·
@@ -1565,235 +1429,7 @@ function renderSessionSummary() {
 
 
 /* =====================================
-   10. POMODORO TIMER
-===================================== */
-
-const timerDurations = {
-    focus:25 * 60,
-    short_break:5 * 60,
-    long_break:15 * 60
-};
-
-let currentMode = "focus";
-let remainingSeconds = timerDurations.focus;
-let timerInterval = null;
-let timerRunning = false;
-let currentSessionStartedAt = null;
-let focusSessionsCompleted = 0;
-
-function updateTimerDisplay() {
-
-    const minutes = Math.floor(remainingSeconds / 60);
-    const seconds = remainingSeconds % 60;
-
-    $("timerDisplay").textContent =
-        String(minutes).padStart(2,"0") + ":" +
-        String(seconds).padStart(2,"0");
-
-    $("startPauseBtn").textContent =
-        timerRunning ? "Pause" : "Start";
-
-    const labels = {
-        focus:"FOCUS SESSION",
-        short_break:"SHORT BREAK",
-        long_break:"LONG BREAK"
-    };
-
-    $("timerModeLabel").textContent = labels[currentMode];
-
-    const captions = {
-        focus:"Time to concentrate on your studies",
-        short_break:"Take a short break and recharge",
-        long_break:"You have earned a longer rest"
-    };
-
-    $("timerCaption").textContent = captions[currentMode];
-
-    document.querySelectorAll(".mode-btn").forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.dataset.mode === currentMode
-        );
-    });
-}
-
-function stopTimer() {
-
-    if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-    }
-
-    timerRunning = false;
-    currentSessionStartedAt = null;
-}
-
-function setTimerMode(mode) {
-
-    stopTimer();
-
-    currentMode = mode;
-    remainingSeconds = timerDurations[mode];
-
-    if (mode === "focus") {
-        $("customMinutes").value = Math.round(
-            timerDurations.focus / 60
-        );
-    }
-
-    updateTimerDisplay();
-}
-
-async function saveCompletedSession() {
-
-    const duration = timerDurations[currentMode];
-
-    const {error} = await supabase
-        .from("study_sessions")
-        .insert({
-            user_id:currentUser.id,
-            session_type:currentMode,
-            planned_seconds:duration,
-            duration_seconds:duration,
-            started_at:new Date(
-                Date.now() - duration * 1000
-            ).toISOString(),
-            ended_at:new Date().toISOString(),
-            completed:true
-        });
-
-    if (error) {
-
-        console.error("Session save error:",error);
-
-        showToast(
-            "Session finished, but could not be saved. Please check your connection."
-        );
-
-        return false;
-    }
-
-    return true;
-}
-
-async function finishTimer() {
-
-    stopTimer();
-
-    remainingSeconds = 0;
-    updateTimerDisplay();
-
-    if (currentMode === "focus") {
-
-        focusSessionsCompleted++;
-
-        const saved = await saveCompletedSession();
-
-        if (saved) {
-            showToast("Focus session completed and saved!");
-            await loadDashboardData();
-        }
-
-        const nextMode = focusSessionsCompleted % 4 === 0
-            ? "long_break"
-            : "short_break";
-
-        setTimerMode(nextMode);
-
-    } else {
-
-        showToast("Break completed. Ready to continue?");
-        setTimerMode("focus");
-
-    }
-}
-
-function startTimer() {
-
-    if (timerRunning) {
-
-        clearInterval(timerInterval);
-        timerInterval = null;
-        timerRunning = false;
-
-        updateTimerDisplay();
-
-        return;
-    }
-
-    if (remainingSeconds <= 0) {
-        remainingSeconds = timerDurations[currentMode];
-    }
-
-    timerRunning = true;
-
-    if (currentMode === "focus" && !currentSessionStartedAt) {
-        currentSessionStartedAt = new Date();
-    }
-
-    updateTimerDisplay();
-
-    timerInterval = setInterval(() => {
-
-        if (remainingSeconds > 0) {
-            remainingSeconds--;
-            updateTimerDisplay();
-        }
-
-        if (remainingSeconds <= 0) {
-            finishTimer();
-        }
-
-    },1000);
-}
-
-$("startPauseBtn").addEventListener("click",startTimer);
-
-$("resetBtn").addEventListener("click",() => {
-
-    stopTimer();
-
-    remainingSeconds = timerDurations[currentMode];
-
-    updateTimerDisplay();
-
-});
-
-document.querySelectorAll(".mode-btn").forEach(button => {
-
-    button.addEventListener("click",() => {
-        setTimerMode(button.dataset.mode);
-    });
-
-});
-
-$("applyCustomBtn").addEventListener("click",() => {
-
-    const minutes = Number($("customMinutes").value);
-
-    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 180) {
-        showToast("Enter a focus duration between 1 and 180 minutes.");
-        return;
-    }
-
-    stopTimer();
-
-    timerDurations.focus = minutes * 60;
-
-    if (currentMode === "focus") {
-        remainingSeconds = timerDurations.focus;
-    }
-
-    updateTimerDisplay();
-
-    showToast("Custom focus duration applied.");
-});
-
-updateTimerDisplay();
-
-
-/* =====================================
-   11. NAVIGATION DRAWER
+   10. NAVIGATION DRAWER
 ===================================== */
 
 function openDrawer() {
@@ -1807,12 +1443,14 @@ function closeDrawer() {
 }
 
 $("menuBtn").addEventListener("click",openDrawer);
+
 $("closeDrawer").addEventListener("click",closeDrawer);
+
 $("overlay").addEventListener("click",closeDrawer);
 
 
 /* =====================================
-   12. THEME SWITCHING
+   11. THEME SWITCHING
 ===================================== */
 
 function applyTheme(theme) {
@@ -1841,7 +1479,7 @@ $("themeBtn").addEventListener("click",() => {
 
 
 /* =====================================
-   13. SIGN OUT
+   12. SIGN OUT
 ===================================== */
 
 $("logoutBtn").addEventListener("click",async() => {
@@ -1862,7 +1500,7 @@ $("logoutBtn").addEventListener("click",async() => {
 
 
 /* =====================================
-   14. START DASHBOARD
+   13. START DASHBOARD
 ===================================== */
 
 initializeDashboard();
