@@ -6,15 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#38BDF8">
 
-    <title>TSATA – The Study Guide</title>
+    <title>TSATA | The Study Guide</title>
 
     <style>
         :root {
-            --sky-blue: #38BDF8;
-            --light-blue: #E0F2FE;
-            --deep-blue: #075985;
-            --white: #FFFFFF;
+            --sky: #38BDF8;
+            --sky-dark: #0284C7;
+            --pale: #E0F2FE;
+            --deep: #075985;
             --text: #16415B;
+            --muted: #64748B;
+            --white: #FFFFFF;
         }
 
         * {
@@ -24,134 +26,137 @@
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--white);
-            color: var(--text);
             min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at 5% 5%, #E0F2FE, transparent 35%),
+                radial-gradient(circle at 95% 95%, #BAE6FD, transparent 35%),
+                #FFFFFF;
+            color: var(--text);
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-        }
-
-        .background {
-            position: fixed;
-            inset: 0;
-            background:
-                radial-gradient(circle at 10% 10%, #E0F2FE 0, transparent 35%),
-                radial-gradient(circle at 90% 90%, #BAE6FD 0, transparent 35%),
-                #FFFFFF;
-            z-index: -1;
+            padding: 25px;
         }
 
         .container {
             width: 100%;
-            max-width: 430px;
-            padding: 35px 25px;
+            max-width: 420px;
             text-align: center;
         }
 
         .logo {
-            width: 85px;
-            height: 85px;
-            margin: 0 auto 20px;
+            width: 82px;
+            height: 82px;
             border-radius: 25px;
             background: linear-gradient(135deg, #38BDF8, #0284C7);
             display: flex;
             align-items: center;
             justify-content: center;
+            margin: 0 auto 18px;
             color: white;
-            font-size: 32px;
+            font-size: 36px;
             font-weight: 800;
-            letter-spacing: -2px;
-            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.25);
+            box-shadow: 0 12px 30px rgba(56,189,248,.25);
         }
 
         h1 {
-            color: var(--deep-blue);
-            font-size: 34px;
+            font-size: 35px;
+            color: var(--deep);
             letter-spacing: -1px;
-            margin-bottom: 8px;
         }
 
-        .subtitle {
-            color: #64748B;
-            font-size: 14px;
-            line-height: 1.6;
-            margin-bottom: 35px;
+        .tagline {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 9px;
+            line-height: 1.7;
         }
 
-        .loader {
-            width: 42px;
-            height: 42px;
-            border: 4px solid var(--light-blue);
-            border-top: 4px solid var(--sky-blue);
+        .loading-area {
+            margin-top: 48px;
+        }
+
+        .spinner {
+            width: 43px;
+            height: 43px;
+            border: 4px solid var(--pale);
+            border-top-color: var(--sky-dark);
             border-radius: 50%;
+            animation: spin .8s linear infinite;
             margin: 0 auto 18px;
-            animation: spin 0.8s linear infinite;
         }
 
         @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
+            to { transform: rotate(360deg); }
         }
 
         .status {
+            color: var(--muted);
             font-size: 13px;
-            color: #64748B;
+            line-height: 1.7;
         }
 
-        .error {
+        .fallback {
             display: none;
             margin-top: 25px;
-            padding: 16px;
-            background: #F0F9FF;
-            border: 1px solid #BAE6FD;
-            border-radius: 14px;
+            padding: 22px;
+            background: white;
+            border: 1px solid #DCEAF3;
+            border-radius: 17px;
+            box-shadow: 0 10px 30px rgba(7,89,133,.07);
         }
 
-        .error p {
+        .fallback h2 {
+            color: var(--deep);
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .fallback p {
             font-size: 13px;
-            color: #075985;
             line-height: 1.6;
-            margin-bottom: 13px;
+            color: var(--muted);
+            margin-bottom: 17px;
         }
 
-        .retry-button {
-            display: inline-block;
-            padding: 11px 23px;
-            background: var(--sky-blue);
+        .links {
+            display: grid;
+            gap: 10px;
+        }
+
+        .btn {
+            display: block;
+            padding: 13px;
+            border-radius: 10px;
+            background: var(--sky);
             color: white;
             text-decoration: none;
-            border-radius: 9px;
-            font-size: 13px;
             font-weight: 700;
-            border: none;
-            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn.secondary {
+            background: var(--pale);
+            color: var(--deep);
         }
 
         .footer {
-            margin-top: 45px;
+            margin-top: 40px;
             color: #94A3B8;
             font-size: 11px;
         }
 
-        @media (max-width: 480px) {
-            h1 {
-                font-size: 30px;
-            }
-
-            .container {
-                padding: 25px;
-            }
+        .error-detail {
+            font-size: 11px;
+            color: #B45309;
+            margin-top: 12px;
+            word-break: break-word;
         }
     </style>
 </head>
 
 <body>
-
-    <div class="background"></div>
 
     <main class="container">
 
@@ -159,104 +164,232 @@
 
         <h1>TSATA</h1>
 
-        <p class="subtitle">
-            The Study Guide<br>
+        <p class="tagline">
+            THE STUDY GUIDE<br>
             Your learning. Your resources. Your academic success.
         </p>
 
-        <div class="loader" id="loader"></div>
+        <section class="loading-area" id="loadingArea">
 
-        <p class="status" id="status">
-            Preparing your learning space...
-        </p>
+            <div class="spinner"></div>
 
-        <div class="error" id="error">
-            <p id="errorMessage">
-                We could not connect to TSATA.
+            <p class="status" id="status">
+                Preparing your learning space...
             </p>
 
-            <button class="retry-button" onclick="checkAccess()">
-                Try Again
-            </button>
-        </div>
+        </section>
 
-        <div class="footer">
+        <section class="fallback" id="fallback">
+
+            <h2>Welcome to TSATA</h2>
+
+            <p id="fallbackMessage">
+                Automatic redirection could not be completed.
+                You can continue using the links below.
+            </p>
+
+            <div class="links">
+
+                <a href="./login.html" class="btn">
+                    Sign In
+                </a>
+
+                <a href="./register.html" class="btn secondary">
+                    Create Account
+                </a>
+
+                <a href="./index.html" class="btn secondary">
+                    Try Again
+                </a>
+
+            </div>
+
+            <p class="error-detail" id="errorDetail"></p>
+
+        </section>
+
+        <footer class="footer">
             © 2026 TSATA – The Study Guide
-        </div>
+        </footer>
 
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
     <script>
+        /*
+         * TSATA ENTRY CONFIGURATION
+         */
+
         const SUPABASE_URL =
             "https://qjxearjgdsdwybrniqtg.supabase.co";
 
         const SUPABASE_KEY =
-            "sb_publishable_kJXaL1DGU8Hku3XkGcjpPA__tvj4d1L";
+            "sb_publishable_kJXa1L1DGU8Hku3XkGcjpPA__tvj4d1L";
 
-        const supabase = window.supabase.createClient(
-            SUPABASE_URL,
-            SUPABASE_KEY,
-            {
-                auth: {
-                    persistSession: true,
-                    autoRefreshToken: true,
-                    detectSessionInUrl: true
-                }
-            }
-        );
+        const LOGIN_PAGE = "./login.html";
+        const DASHBOARD_PAGE = "./dashboard.html";
+        const ADMIN_PAGE = "./admin.html";
 
-        async function checkAccess() {
+        let finished = false;
+        let timeoutId;
 
-            const loader = document.getElementById("loader");
-            const status = document.getElementById("status");
-            const error = document.getElementById("error");
-            const errorMessage = document.getElementById("errorMessage");
+        const statusText = document.getElementById("status");
+        const loadingArea = document.getElementById("loadingArea");
+        const fallback = document.getElementById("fallback");
 
-            loader.style.display = "block";
-            error.style.display = "none";
-            status.style.display = "block";
-            status.textContent = "Checking your account...";
+        function showFallback(message, detail = "") {
+
+            if (finished) return;
+
+            finished = true;
+
+            clearTimeout(timeoutId);
+
+            loadingArea.style.display = "none";
+            fallback.style.display = "block";
+
+            document.getElementById("fallbackMessage")
+                .textContent = message;
+
+            document.getElementById("errorDetail")
+                .textContent = detail;
+        }
+
+        function redirectTo(page) {
+
+            if (finished) return;
+
+            finished = true;
+
+            clearTimeout(timeoutId);
+
+            statusText.textContent = "Opening TSATA...";
+
+            window.location.replace(page);
+        }
+
+        async function startTSATA() {
+
+            timeoutId = setTimeout(() => {
+
+                showFallback(
+                    "The connection is taking longer than expected. Please check your internet connection or continue to the login page.",
+                    "Connection timeout."
+                );
+
+            }, 12000);
 
             try {
 
-                const { data, error: sessionError } =
-                    await supabase.auth.getSession();
+                statusText.textContent = "Connecting to TSATA...";
 
-                if (sessionError) {
-                    throw sessionError;
+                /*
+                 * Load Supabase library dynamically.
+                 * This prevents the page from remaining blank
+                 * if the external library fails to load.
+                 */
+
+                if (!window.supabase) {
+
+                    await new Promise((resolve, reject) => {
+
+                        const script = document.createElement("script");
+
+                        script.src =
+                            "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+
+                        script.onload = resolve;
+
+                        script.onerror = () => reject(
+                            new Error("Could not load Supabase library.")
+                        );
+
+                        document.head.appendChild(script);
+
+                    });
+
                 }
 
-                if (data.session) {
+                if (!window.supabase) {
+                    throw new Error("Supabase library is unavailable.");
+                }
 
-                    status.textContent = "Welcome back! Opening your dashboard...";
+                statusText.textContent = "Checking your account...";
 
-                    window.location.replace("dashboard.html");
+                const client = window.supabase.createClient(
+                    SUPABASE_URL,
+                    SUPABASE_KEY,
+                    {
+                        auth: {
+                            persistSession: true,
+                            autoRefreshToken: true,
+                            detectSessionInUrl: true
+                        }
+                    }
+                );
+
+                const { data, error } =
+                    await client.auth.getSession();
+
+                if (error) throw error;
+
+                if (!data.session) {
+
+                    redirectTo(LOGIN_PAGE);
+
+                    return;
+
+                }
+
+                statusText.textContent = "Welcome back!";
+
+                /*
+                 * Determine whether the account belongs
+                 * to a student or administrator.
+                 */
+
+                const userId = data.session.user.id;
+
+                const { data: profile, error: profileError } =
+                    await client
+                        .from("profiles")
+                        .select("role")
+                        .eq("id", userId)
+                        .maybeSingle();
+
+                if (profileError) throw profileError;
+
+                if (!profile) {
+
+                    throw new Error(
+                        "Your account profile could not be found."
+                    );
+
+                }
+
+                if (profile.role === "admin") {
+
+                    redirectTo(ADMIN_PAGE);
 
                 } else {
 
-                    status.textContent = "Taking you to the login page...";
-
-                    window.location.replace("login.html");
+                    redirectTo(DASHBOARD_PAGE);
 
                 }
 
-            } catch (err) {
+            } catch (error) {
 
-                console.error("TSATA connection error:", err);
+                console.error("TSATA startup error:", error);
 
-                loader.style.display = "none";
-                status.style.display = "none";
-                error.style.display = "block";
-
-                errorMessage.textContent =
-                    "Unable to connect right now. Please check your internet connection and try again.";
+                showFallback(
+                    "We could not complete the automatic sign-in check. You can still access the login or registration page.",
+                    error.message || "Unknown connection error."
+                );
 
             }
+
         }
 
-        checkAccess();
+        startTSATA();
     </script>
 
 </body>
